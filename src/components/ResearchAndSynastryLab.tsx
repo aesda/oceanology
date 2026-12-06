@@ -201,11 +201,11 @@ export const ResearchAndSynastryLab: React.FC<Props> = ({
             </div>
 
             <div className="flex flex-col items-center shrink-0">
-              <div className="w-28 h-28 rounded-full border-2 border-[#EC4899] bg-[var(--surface)]/85 shadow-[0_0_32px_rgba(236,72,153,0.28)] flex flex-col items-center justify-center">
-                <span className="font-scDisplay text-3xl font-bold text-[var(--text)] tabular-nums">
+              <div className="w-28 h-28 rounded-full border border-[var(--crimson)]/70 bg-[var(--surface-muted)] flex flex-col items-center justify-center">
+                <span className="font-scSerif text-3xl font-semibold text-[var(--text)] tabular-nums">
                   {fmtNum(matchReport.percentage)}%
                 </span>
-                <span className="text-[11px] font-semibold text-[#EC4899] tabular-nums">
+                <span className="text-[11px] font-medium text-[var(--crimson)] tabular-nums">
                   {fmtNum(matchReport.totalPoints)} / {fmtNum(36)} {t('pts', 'गुण')}
                 </span>
               </div>

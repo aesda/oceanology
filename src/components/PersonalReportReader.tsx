@@ -276,26 +276,21 @@ export const PersonalReportReader: React.FC<Props> = ({
 
   return (
     <div className="max-w-[1180px] mx-auto space-y-8 pb-14">
-      {/* ==================== TOP PRODUCT DOSSIER HERO & SCORECARD ==================== */}
+      {/* ==================== TOP PERSONAL REPORT HERO & OVERVIEW ==================== */}
       <section className="sc-hero-card relative overflow-hidden p-5 sm:p-8 lg:p-9 space-y-6">
-        <div
-          aria-hidden="true"
-          className="no-print pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[220px] rounded-full bg-[#7B5CE0]/20 blur-3xl"
-        />
         <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2.5 min-w-0">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[var(--accent-bg)] border border-[var(--border-strong)] text-[var(--accent)] text-xs font-medium tracking-wide">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse no-print" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--accent-bg)] border border-[var(--border-strong)] text-[var(--accent)] text-xs font-medium tracking-wide">
               <SeedOfLifeMark size={15} tone="adaptive" />
               <span>
                 {t(
-                  'Comprehensive Personal Life Dossier • 18 Classical Canons + Numerology',
-                  'बृहत् व्यक्तिगत जीवन फलादेश • १८ शास्त्रीय ग्रन्थ र अंक विज्ञान'
+                  'Comprehensive Personal Life Dossier • Classical & Vedic Reading',
+                  'बृहत् व्यक्तिगत जीवन फलादेश • शास्त्रीय तथा वैदिक अध्ययन'
                 )}
               </span>
             </div>
 
-            <h1 className="font-scDisplay text-3xl sm:text-4xl font-semibold text-[var(--text)] tracking-[-0.04em] leading-[1.08]">
+            <h1 className="font-scSerif text-3xl sm:text-4xl font-normal text-[var(--text)] tracking-[-0.02em] leading-[1.12]">
               <span>
                 {profile.firstName} {profile.middleName} {profile.lastName}
               </span>
@@ -383,19 +378,19 @@ export const PersonalReportReader: React.FC<Props> = ({
           </div>
         )}
 
-        {/* 5-Domain Life Readiness Scorecard */}
+        {/* 5-Domain Life Overview */}
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               {t(
-                'Five-Domain Life Blueprint Scorecard (Synthesized from BPHS, Jaimini & Uttara Kalamrita)',
-                'पञ्च-क्षेत्र जीवन क्षमता सूचकाङ्क (पाराशर, जैमिनी र उत्तरकालामृत सूत्रमा आधारित)'
+                'Five Key Areas of Your Chart',
+                'जीवनका पाँच मुख्य क्षेत्र'
               )}
             </h2>
             <span className="text-xs font-semibold text-[var(--accent)] tabular-nums">
               {t(
-                `Overall Chart Harmony: ${synthesisReport.overallResonanceScore}/100`,
-                `समग्र कुण्डली सामञ्जस्य: ${synthesisReport.overallResonanceScore}/100`
+                `Overall Balance: ${synthesisReport.overallResonanceScore}/100`,
+                `समग्र सन्तुलन: ${synthesisReport.overallResonanceScore}/100`
               )}
             </span>
           </div>
@@ -411,7 +406,7 @@ export const PersonalReportReader: React.FC<Props> = ({
                     {dom.title}
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-scDisplay text-2xl font-bold text-[var(--text)] tabular-nums leading-none">
+                    <span className="font-scSerif text-2xl font-semibold text-[var(--text)] tabular-nums leading-none">
                       {dom.score}
                       <span className="text-xs font-medium text-[var(--text-muted)]">/100</span>
                     </span>
@@ -420,10 +415,10 @@ export const PersonalReportReader: React.FC<Props> = ({
                     <div
                       className={`h-full rounded-full ${
                         dom.tone === 'optimal'
-                          ? 'bg-gradient-to-r from-[#10B981] via-[#34D399] to-[#A7F3D0]'
+                          ? 'bg-[var(--sage)]'
                           : dom.tone === 'favorable'
-                          ? 'bg-gradient-to-r from-[#7B5CE0] via-[#9780FF] to-[#EDC5FC]'
-                          : 'bg-gradient-to-r from-[#D97706] via-[#FBBF24] to-[#FDE68A]'
+                          ? 'bg-[var(--accent)]'
+                          : 'bg-[var(--amber)]'
                       }`}
                       style={{ width: `${dom.score}%` }}
                     />
@@ -557,8 +552,8 @@ export const PersonalReportReader: React.FC<Props> = ({
               {
                 href: '#rep-relocation',
                 label: t(
-                  `📍 ${deepReport.relocationBlueprint.countryNameLabel} & World Map`,
-                  `📍 ${deepReport.relocationBlueprint.countryNameLabel} र विश्व स्थान फल`
+                  `${deepReport.relocationBlueprint.countryNameLabel} & World Map`,
+                  `${deepReport.relocationBlueprint.countryNameLabel} र विश्व स्थान फल`
                 ),
                 show: true,
               },
@@ -2614,22 +2609,22 @@ export const PersonalReportReader: React.FC<Props> = ({
         );
       })()}
 
-      {/* ==================== EASY MODE -> UNLOCK FULL 10-CHAPTER DEEP DIVE CTA ==================== */}
+      {/* ==================== EASY MODE -> FULL 10-CHAPTER CTA ==================== */}
       {!isFull && (
         <section className="obs-card p-5 sm:p-7 flex flex-wrap items-center justify-between gap-4 no-print">
           <div className="space-y-1 max-w-2xl">
-            <div className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
-              {t('Want to go deeper?', 'अझ विस्तृत अध्ययन गर्न चाहनुहुन्छ?')}
+            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              {t('Full Edition', 'विस्तृत संस्करण')}
             </div>
-            <h3 className="text-lg sm:text-xl font-bold text-[var(--text)]">
+            <h3 className="font-scSerif text-lg sm:text-xl font-normal text-[var(--text)]">
               {t(
-                'Unlock All 10 Deep Chapters, Kundali Charts, 28 Birth Stars & 18 Classical Books',
+                'Read All 10 Chapters, Birth Charts, 28 Lunar Stars & Classical References',
                 'सम्पूर्ण १० अध्याय, जन्म कुण्डली चार्ट, नक्षत्र अध्ययन र १८ शास्त्रीय ग्रन्थ हेर्नुहोस्'
               )}
             </h3>
             <p className="text-sm text-[var(--text-secondary)]">
               {t(
-                'Or download your complete printable PDF right now—it already includes every chapter and chart.',
+                'Or download the complete printable PDF book now. Every chart and chapter is already included.',
                 'वा तुरुन्तै पूर्ण प्रिन्टयोग्य नेपाली PDF डाउनलोड गर्नुहोस्—जसमा सबै अध्याय र कुण्डली समावेश छन्।'
               )}
             </p>
@@ -2644,7 +2639,7 @@ export const PersonalReportReader: React.FC<Props> = ({
               className="btn-editorial-primary text-sm inline-flex items-center gap-1.5 px-5"
             >
               <BookOpen className="w-4 h-4" />
-              <span>{t('Open Full 10-Chapter Deep Dive', 'पूर्ण १०-अध्याय खोल्नुहोस्')}</span>
+              <span>{t('Read Full 10-Chapter Report', 'पूर्ण १०-अध्याय खोल्नुहोस्')}</span>
             </button>
             <button
               type="button"

@@ -43,11 +43,12 @@ export interface PdfReportBundleInput {
 export function cleanPdfText(raw: string | number | undefined | null): string {
   if (raw === undefined || raw === null) return '';
   return String(raw)
+    .replace(/\s*\|\|\s*/g, '\n')
     .replace(/[\u2018\u2019\u02BC]/g, "'")
     .replace(/[\u201C\u201D]/g, '"')
     .replace(/\u2014/g, ' - ')
     .replace(/\u2013/g, '-')
-    .replace(/\u2022/g, '|')
+    .replace(/\u2022/g, ' - ')
     .replace(/\u2192/g, '->')
     .replace(/\u2194/g, '<->')
     .replace(/\u2026/g, '...')
@@ -57,7 +58,7 @@ export function cleanPdfText(raw: string | number | undefined | null): string {
     .replace(/\(\s*[^\x00-\xFF]+\s*\)/g, '')
     // Replace any remaining >255 codepoints cleanly
     .replace(/[^\x09\x0A\x0D\x20-\xFF]/g, '')
-    .replace(/\s{2,}/g, ' ')
+    .replace(/[ \t]{2,}/g, ' ')
     .trim();
 }
 
@@ -157,75 +158,81 @@ export async function generateDetailedPdfBytes(input: PdfReportBundleInput): Pro
 
   const drawSectionHeader = (numLabel: string, title: string, subtitle: string) => {
     ensureSpace(24);
-    y += 3;
-    doc.setFillColor(238, 242, 255); // Indigo-50
-    doc.setDrawColor(199, 210, 254); // Indigo-200
-    doc.roundedRect(marginX, y, contentW, 14, 2, 2, 'FD');
+    y += 5;
+    // Fine-press book chapter rule (no AI indigo box)
+    doc.setDrawColor(140, 98, 57); // Warm bronze rule
+    doc.setLineWidth(0.5);
+    doc.line(marginX, y, marginX + 26, y);
+    doc.setDrawColor(220, 214, 204);
+    doc.setLineWidth(0.25);
+    doc.line(marginX + 28, y, pageW - marginX, y);
 
+    y += 5;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8.5);
-    doc.setTextColor(79, 70, 229); // Indigo-600
-    doc.text(cleanPdfText(numLabel.toUpperCase()), marginX + 4, y + 5.2);
+    doc.setFontSize(8);
+    doc.setTextColor(140, 98, 57);
+    doc.text(cleanPdfText(numLabel.toUpperCase()), marginX, y);
 
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11.6);
-    doc.setTextColor(15, 23, 42); // Slate-900
-    doc.text(cleanPdfText(title), marginX + 4, y + 10.8);
+    y += 6.2;
+    doc.setFont('times', 'bold');
+    doc.setFontSize(14);
+    doc.setTextColor(24, 24, 27);
+    const titleLines = doc.splitTextToSize(cleanPdfText(title), contentW);
+    doc.text(titleLines, marginX, y);
+    y += titleLines.length * 5.6 + 1;
 
-    y += 17;
     if (subtitle) {
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.2);
-      doc.setTextColor(71, 85, 105);
+      doc.setFont('times', 'italic');
+      doc.setFontSize(9.8);
+      doc.setTextColor(92, 87, 79);
       const lines = doc.splitTextToSize(cleanPdfText(subtitle), contentW);
       doc.text(lines, marginX, y);
-      y += lines.length * 4.3 + 2.5;
+      y += lines.length * 4.4 + 3.5;
+    } else {
+      y += 2;
     }
   };
 
   const drawParagraphBlock = (
     heading: string,
     body: string,
-    accentBar = true,
-    accentRgb: [number, number, number] = [79, 70, 229]
+    _accentBar = false,
+    _accentRgb: [number, number, number] = [140, 98, 57]
   ) => {
     const cleanHead = cleanPdfText(heading);
     const cleanBody = cleanPdfText(body);
 
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
-    const wrappedHead = doc.splitTextToSize(cleanHead, contentW - 10);
+    doc.setFont('times', 'bold');
+    doc.setFontSize(10.8);
+    const wrappedHead = doc.splitTextToSize(cleanHead, contentW);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9.5);
-    const wrappedBody = doc.splitTextToSize(cleanBody, contentW - 10);
+    doc.setFontSize(9.4);
+    const wrappedBody = doc.splitTextToSize(cleanBody, contentW);
 
-    const headH = wrappedHead.length * 4.7;
-    const bodyH = wrappedBody.length * 4.4;
-    const boxH = 5.2 + headH + 1.6 + bodyH + 3.4;
+    const headH = wrappedHead.length * 4.8;
+    const bodyH = wrappedBody.length * 4.6;
+    const totalH = headH + 1.8 + bodyH + 5.2;
 
-    ensureSpace(boxH + 3);
+    ensureSpace(totalH + 2);
 
-    doc.setFillColor(248, 250, 252);
-    doc.setDrawColor(226, 232, 240);
-    doc.roundedRect(marginX, y, contentW, boxH, 1.8, 1.8, 'FD');
-
-    if (accentBar) {
-      doc.setFillColor(accentRgb[0], accentRgb[1], accentRgb[2]);
-      doc.rect(marginX, y, 1.6, boxH, 'F');
-    }
-
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
-    doc.setTextColor(15, 23, 42);
-    doc.text(wrappedHead, marginX + 4.8, y + 5.6);
+    // Clean open book typography with hairline divider (zero gray SaaS boxes or purple stripes)
+    doc.setFont('times', 'bold');
+    doc.setFontSize(10.8);
+    doc.setTextColor(24, 24, 27);
+    doc.text(wrappedHead, marginX, y + 4);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9.5);
-    doc.setTextColor(51, 65, 85);
-    doc.text(wrappedBody, marginX + 4.8, y + 5.6 + headH + 1.3);
+    doc.setFontSize(9.4);
+    doc.setTextColor(55, 52, 48);
+    doc.text(wrappedBody, marginX, y + 4 + headH + 1.4);
 
-    y += boxH + 3;
+    const endY = y + 4 + headH + 1.4 + bodyH + 1.5;
+    doc.setDrawColor(232, 227, 218);
+    doc.setLineWidth(0.2);
+    doc.line(marginX, endY, pageW - marginX, endY);
+
+    y = endY + 3.2;
   };
 
   const drawCitationNote = (citation: string) => {
@@ -312,23 +319,28 @@ export async function generateDetailedPdfBytes(input: PdfReportBundleInput): Pro
     }
   };
 
-  // ==================== PAGE 1: COVER, SNAPSHOT & 5-DOMAIN LIFE SCORECARD ====================
-  doc.setFillColor(15, 23, 42); // Slate-900 Header Banner
-  doc.roundedRect(marginX, 12, contentW, 38, 3, 3, 'F');
+  // ==================== PAGE 1: FINE-PRESS PRINTED MONOGRAPH COVER ====================
+  doc.setFillColor(250, 248, 244); // Warm archival ivory masthead
+  doc.setDrawColor(140, 98, 57); // Bronze border
+  doc.setLineWidth(0.5);
+  doc.rect(marginX, 12, contentW, 38, 'FD');
+  doc.setDrawColor(214, 207, 196);
+  doc.setLineWidth(0.2);
+  doc.rect(marginX + 1.6, 13.6, contentW - 3.2, 34.8, 'S');
 
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(8.8);
-  doc.setTextColor(165, 180, 252); // Indigo-300
+  doc.setFontSize(8);
+  doc.setTextColor(140, 98, 57);
   doc.text(
-    'OCEANOLOGY | PERSONAL LIFE DOSSIER, VEDIC KUNDALI & NUMEROLOGY EDITION',
+    'OCEANOLOGY  |  PERSONAL BIRTH CHART & LIFE READING',
     marginX + 6,
     20
   );
 
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(19.5);
-  doc.setTextColor(255, 255, 255);
-  doc.text(fullName || 'Personal Horoscope Dossier', marginX + 6, 30.5);
+  doc.setFont('times', 'bold');
+  doc.setFontSize(22);
+  doc.setTextColor(24, 24, 27);
+  doc.text(fullName || 'Personal Horoscope Reading', marginX + 6, 30.5);
 
   const pad2 = (n: number) => String(n).padStart(2, '0');
   const tzSign = profile.location.timezoneOffsetHours >= 0 ? '+' : '-';
@@ -350,8 +362,8 @@ export async function generateDetailedPdfBytes(input: PdfReportBundleInput): Pro
   );
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
-  doc.setTextColor(226, 232, 240);
+  doc.setFontSize(8.4);
+  doc.setTextColor(74, 70, 64);
   doc.text(birthLine1, marginX + 6, 38.5);
   doc.text(birthLine2, marginX + 6, 44.2);
 
@@ -426,11 +438,11 @@ export async function generateDetailedPdfBytes(input: PdfReportBundleInput): Pro
 
   y += cardH * 2 + 8;
 
-  // 5-Domain Life Blueprint Scorecard Strip
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9.2);
-  doc.setTextColor(15, 23, 42);
-  doc.text('5-DOMAIN LIFE BLUEPRINT SCORECARD (CAREER, WEALTH, LOVE, VITALITY, WISDOM)', marginX, y + 3.5);
+  // 5-Area Life Overview Strip
+  doc.setFont('times', 'bold');
+  doc.setFontSize(10.5);
+  doc.setTextColor(24, 24, 27);
+  doc.text('Five Key Areas of Your Chart', marginX, y + 3.5);
   y += 5.5;
 
   const scGap = 2.5;
@@ -1603,30 +1615,31 @@ export async function generateDetailedPdfBytes(input: PdfReportBundleInput): Pro
   for (let p = 1; p <= totalPages; p++) {
     doc.setPage(p);
     if (p > 1) {
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(7.8);
-      doc.setTextColor(100, 116, 139);
-      doc.text(`OCEANOLOGY PERSONAL LIFE DOSSIER  |  ${fullName}`, marginX, 11);
+      doc.setFont('times', 'italic');
+      doc.setFontSize(8.5);
+      doc.setTextColor(105, 98, 88);
+      doc.text(`${fullName}  —  Oceanology Personal Reading`, marginX, 11);
       doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.6);
       doc.text(`${ayanamsha} / ${houseSystem}`, pageW - marginX, 11, { align: 'right' });
-      doc.setDrawColor(226, 232, 240);
+      doc.setDrawColor(220, 214, 204);
       doc.setLineWidth(0.25);
       doc.line(marginX, 13, pageW - marginX, 13);
     }
 
-    doc.setDrawColor(226, 232, 240);
+    doc.setDrawColor(220, 214, 204);
     doc.setLineWidth(0.25);
     doc.line(marginX, 284, pageW - marginX, 284);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
-    doc.setTextColor(100, 116, 139);
+    doc.setTextColor(110, 104, 96);
     doc.text(
-      `Generated ${generatedOn} at oceanology.vercel.app  |  100% Client-Side Ephemeris & Book-Grounded Engine`,
+      `Prepared ${generatedOn}  |  oceanology.vercel.app`,
       marginX,
       289
     );
-    doc.setFont('helvetica', 'bold');
+    doc.setFont('times', 'italic');
     doc.text(`Page ${p} of ${totalPages}`, pageW - marginX, 289, { align: 'right' });
   }
 

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Compass,
   Sun,
@@ -148,12 +148,12 @@ function AppWorkspace() {
   const [floralMotion, setFloralMotion] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       try {
-        return window.localStorage.getItem('oceanology_floral_motion') !== '0';
+        return window.localStorage.getItem('oceanology_floral_motion_v2') === '1';
       } catch {
-        return true;
+        return false;
       }
     }
-    return true;
+    return false;
   });
   const [liveClockDate, setLiveClockDate] = useState<Date>(() => new Date());
   const [largeText, setLargeText] = useState<boolean>(() => {
@@ -177,7 +177,7 @@ function AppWorkspace() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem('oceanology_floral_motion', floralMotion ? '1' : '0');
+      window.localStorage.setItem('oceanology_floral_motion_v2', floralMotion ? '1' : '0');
     } catch {
       // ignore storage errors
     }
@@ -441,7 +441,7 @@ function AppWorkspace() {
         {
           key: 'today-vibe',
           label: t('Today', 'आजको फल'),
-          icon: <Sparkles className="w-4 h-4" />,
+          icon: <Sun className="w-4 h-4" />,
           isActive: activeDest === 'TODAY',
           onClick: () => handleNavigate('TODAY'),
         },

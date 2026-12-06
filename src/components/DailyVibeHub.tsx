@@ -10,7 +10,6 @@ import {
   MapPin,
   Share2,
   Sliders,
-  Sparkles,
   XCircle,
 } from 'lucide-react';
 import { BirthProfile } from '../types/oceanology';
@@ -181,17 +180,17 @@ export const DailyVibeHub: React.FC<Props> = ({
   const dailyOneLiner =
     dailyScore >= 75
       ? t(
-          'Your energy is magnetic today—make the bold move you have been putting off.',
-          'आज तपाईंको ऊर्जा उच्च र आकर्षक छ—लामो समयदेखि साँचेको महत्त्वपूर्ण कदम चाल्नुहोस्।'
+          'Strong day to act. Send the message or make the call you have been putting off.',
+          'आज अघि बढ्ने राम्रो दिन छ। लामो समयदेखि रोकिएको मुख्य काम सुरु गर्नुहोस्।'
         )
       : dailyScore >= 60
       ? t(
-          'Good momentum for steady progress—stick to one clear priority and skip the drama.',
-          'आज स्थिर प्रगतिको राम्रो दिन छ—एउटा मुख्य लक्ष्यमा ध्यान दिनुहोस् र अनावश्यक विवाद टार्नुहोस्।'
+          'Steady day. Pick one main priority, finish it cleanly, and skip side arguments.',
+          'आज स्थिर प्रगतिको दिन छ। एउटा मुख्य काम छान्नुहोस् र अनावश्यक विवादबाट टाढा रहनुहोस्।'
         )
       : t(
-          'Low-key reset day—protect your peace, double-check details, and save big risks for later.',
-          'आज शान्त रहेर योजना बनाउने दिन हो—मन शान्त राख्नुहोस् र ठूला जोखिम भोलिका लागि साँच्नुहोस्।'
+          'Quiet day. Double-check details, rest early, and hold major risks for tomorrow.',
+          'आज शान्त रहेर योजना बनाउने दिन हो। विवरण ध्यानले जाँच्नुहोस् र ठूला जोखिम भोलिका लागि राख्नुहोस्।'
         );
 
   const cityDisplay = formatCityForLang(profile.location.name, lang);
@@ -207,8 +206,8 @@ export const DailyVibeHub: React.FC<Props> = ({
       `महत्त्वपूर्ण काम र संवाद शुभ समय (${bestWindow}) मा गर्नुहोस्`
     ),
     t(
-      `Lean into your #${numerologyReport.personalYear.final} year theme: keep things simple`,
-      `आफ्नो #${fmtNum(numerologyReport.personalYear.final)} वर्षको ऊर्जामा सहज र सरल रहनुहोस्`
+      `Personal Year #${numerologyReport.personalYear.final}: focus on one clear step at a time`,
+      `व्यक्तिगत वर्ष #${fmtNum(numerologyReport.personalYear.final)}: एक पटकमा एउटै स्पष्ट कदम चाल्नुहोस्`
     ),
   ];
 
@@ -249,24 +248,24 @@ export const DailyVibeHub: React.FC<Props> = ({
 
   const sharePayload: ShareCardPayload = {
     mode: 'DAILY_VIBE',
-    title: `${profile.firstName}’s Cosmic Vibe`,
+    title: `${profile.firstName} — ${t('Daily Chart', 'दैनिक फल')}`,
     subtitle: `${cityDisplay}, ${countryDisplay} • ${formatDisplayDate(panchangReport.dateStr, lang, false)}`,
     scoreLabel: vibeBadge,
     scoreValue: dailyScore,
     headline: dailyOneLiner,
     pills: bigThreePills,
     highlightLabel: t(
-      `#1 City for You in ${reloc.countryNameLabel}`,
-      `${reloc.countryNameLabel} मा तपाईंको #१ सहर`
+      `Top City in ${reloc.countryNameLabel}`,
+      `${reloc.countryNameLabel} मा शीर्ष सहर`
     ),
     highlightValue: `${reloc.bestOverallInCountry.cityLabel} (${fmtNum(
       reloc.bestOverallInCountry.overallScore
-    )}%) • ${t('Lucky Hour', 'शुभ समय')}: ${bestWindow}`,
+    )}%) • ${t('Best Window', 'शुभ समय')}: ${bestWindow}`,
     footerTag: t(
-      'Check yours free at oceanology.vercel.app',
-      'आफ्नो निःशुल्क फल हेर्नुहोस् • oceanology.vercel.app'
+      'oceanology.vercel.app',
+      'oceanology.vercel.app'
     ),
-    fileNameBase: `Oceanology_Vibe_${profile.firstName || 'MyCard'}`,
+    fileNameBase: `Oceanology_Day_${profile.firstName || 'Chart'}`,
   };
 
   const firstBestDate = bestUpcomingDay
@@ -275,13 +274,8 @@ export const DailyVibeHub: React.FC<Props> = ({
 
   return (
     <div className="max-w-[1040px] mx-auto space-y-6 pb-12">
-      {/* ==================== 1. HERO: 10-SECOND DAILY VIBE CARD ==================== */}
+      {/* ==================== 1. HERO: 10-SECOND DAILY ALMANAC CARD ==================== */}
       <section className="sc-hero-card relative overflow-hidden p-5 sm:p-8 space-y-6">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[220px] rounded-full bg-[#7B5CE0]/25 blur-3xl"
-        />
-
         <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
@@ -291,8 +285,8 @@ export const DailyVibeHub: React.FC<Props> = ({
               </span>
             </div>
 
-            <h1 className="font-scDisplay text-2xl sm:text-4xl font-semibold text-[var(--text)] tracking-[-0.03em] leading-tight">
-              {t(`Hi ${profile.firstName}, here’s your day`, `नमस्ते ${profile.firstName}, आजको तपाईंको फल`)}
+            <h1 className="font-scSerif text-2xl sm:text-4xl font-normal text-[var(--text)] tracking-[-0.02em] leading-tight">
+              {t(`Today for ${profile.firstName}`, `${profile.firstName} — आजको दैनिक फल`)}
             </h1>
 
             <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
@@ -300,15 +294,15 @@ export const DailyVibeHub: React.FC<Props> = ({
             </p>
           </div>
 
-          {/* Big Daily Score Ring + Share CTA */}
+          {/* Clean Editorial Daily Score Ring */}
           <div className="flex items-center gap-4">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-[var(--accent)] bg-[var(--surface)]/80 shadow-[0_0_32px_rgba(123,92,224,0.28)] flex flex-col items-center justify-center shrink-0">
-              <span className="font-scDisplay text-3xl sm:text-4xl font-bold text-[var(--text)] tabular-nums leading-none">
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-[var(--accent)]/60 bg-[var(--surface-muted)] flex flex-col items-center justify-center shrink-0">
+              <span className="font-scSerif text-3xl sm:text-4xl font-semibold text-[var(--text)] tabular-nums leading-none">
                 {fmtNum(dailyScore)}
                 <span className="text-sm text-[var(--text-muted)]">%</span>
               </span>
-              <span className="text-[11px] font-semibold text-[var(--accent)] mt-1">
-                {t('Today’s Vibe', 'आजको ऊर्जा')}
+              <span className="text-[11px] font-medium text-[var(--accent)] mt-1">
+                {t('Daily Score', 'आजको अङ्क')}
               </span>
             </div>
           </div>
@@ -466,7 +460,7 @@ export const DailyVibeHub: React.FC<Props> = ({
         >
           <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#EC4899] uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--crimson)] uppercase tracking-wider">
                 <Heart className="w-3.5 h-3.5" />
                 {t('Love & Friend Match', 'प्रेम र जोडी मिलान')}
               </span>
@@ -477,12 +471,12 @@ export const DailyVibeHub: React.FC<Props> = ({
             </div>
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-2">
               {t(
-                'Enter anyone’s birthday to check instant chemistry, communication style, and download a shareable match card.',
+                'Enter anyone’s birthday to check compatibility, communication style, and save a shareable card.',
                 'कुनै पनि व्यक्तिको जन्म मिति राखेर प्रेम, विवाह र संवाद मिलान स्कोर तुरुन्त जाँच्नुहोस्।'
               )}
             </p>
           </div>
-          <span className="text-xs font-semibold text-[#EC4899]">
+          <span className="text-xs font-semibold text-[var(--crimson)]">
             {t('Check a Match →', 'जोडी मिलान जाँच्नुहोस् →')}
           </span>
         </button>
@@ -545,17 +539,6 @@ export const DailyVibeHub: React.FC<Props> = ({
           </span>
         </button>
       </section>
-
-      {/* Subtle Footer Hint */}
-      <div className="text-center text-xs text-[var(--text-muted)] inline-flex items-center justify-center gap-1.5 w-full">
-        <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
-        <span>
-          {t(
-            'Simple on the surface, powered by real planetary math underneath. Open “More Tools” anytime for full Vedic charts & 18 classical books.',
-            'हेर्दा अत्यन्त सरल, भित्र वास्तविक खगोलीय र शास्त्रीय गणित। विस्तृत कुण्डली र १८ ग्रन्थका लागि माथि “अन्य उपकरण” खोल्नुहोस्।'
-          )}
-        </span>
-      </div>
 
       <ShareableCosmicCardModal
         open={shareOpen}

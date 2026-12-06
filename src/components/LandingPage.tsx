@@ -7,7 +7,6 @@ import {
   Scale,
   BookOpen,
   Globe,
-  Sparkles,
   Activity,
   Download,
   FileText,
@@ -108,9 +107,9 @@ export const SeedOfLifeMark: React.FC<{
 }> = ({ size = 32, animated = false, tone = 'cosmic', className = '' }) => {
   const r = 10;
   const ringAngles = [0, 60, 120, 180, 240, 300];
-  const outerStroke = tone === 'adaptive' ? 'var(--border-strong)' : 'rgba(221,181,252,0.35)';
+  const outerStroke = tone === 'adaptive' ? 'var(--border-strong)' : 'rgba(223,193,145,0.35)';
   const centerStroke = tone === 'adaptive' ? 'var(--text)' : 'rgba(255,255,255,0.88)';
-  const petalStroke = tone === 'adaptive' ? 'var(--accent)' : 'rgba(237,197,252,0.82)';
+  const petalStroke = tone === 'adaptive' ? 'var(--accent)' : 'rgba(223,193,145,0.82)';
   return (
     <svg
       width={size}
@@ -150,22 +149,22 @@ const InlineOrbitalPill: React.FC<{ variant: 'torus' | 'infinity' | 'starburst' 
   >
     {variant === 'torus' && (
       <svg viewBox="-36 -24 72 48" className="w-11 sm:w-16 lg:w-20 h-auto">
-        <ellipse cx="0" cy="0" rx="22" ry="11" fill="none" stroke="#EDC5FC" strokeWidth="0.9" strokeOpacity="0.85" />
-        <ellipse cx="0" cy="0" rx="11" ry="19" fill="none" stroke="#9780FF" strokeWidth="0.9" strokeOpacity="0.85" />
+        <ellipse cx="0" cy="0" rx="22" ry="11" fill="none" stroke="#DFC191" strokeWidth="0.9" strokeOpacity="0.85" />
+        <ellipse cx="0" cy="0" rx="11" ry="19" fill="none" stroke="#C8A878" strokeWidth="0.9" strokeOpacity="0.85" />
         <ellipse cx="0" cy="0" rx="16" ry="16" fill="none" stroke="#FFFFFF" strokeWidth="0.75" strokeOpacity="0.55" />
       </svg>
     )}
     {variant === 'infinity' && (
       <svg viewBox="-36 -24 72 48" className="w-11 sm:w-16 lg:w-20 h-auto">
-        <circle cx="-9" cy="0" r="12" fill="none" stroke="#EDC5FC" strokeWidth="1" strokeOpacity="0.88" />
-        <circle cx="9" cy="0" r="12" fill="none" stroke="#9780FF" strokeWidth="1" strokeOpacity="0.88" />
+        <circle cx="-9" cy="0" r="12" fill="none" stroke="#DFC191" strokeWidth="1" strokeOpacity="0.88" />
+        <circle cx="9" cy="0" r="12" fill="none" stroke="#C8A878" strokeWidth="1" strokeOpacity="0.88" />
         <circle cx="0" cy="0" r="5" fill="none" stroke="#FFFFFF" strokeWidth="0.8" strokeOpacity="0.65" />
       </svg>
     )}
     {variant === 'starburst' && (
       <svg viewBox="-36 -24 72 48" className="w-11 sm:w-16 lg:w-20 h-auto">
-        <ellipse cx="0" cy="0" rx="25" ry="5" fill="none" stroke="#EDC5FC" strokeWidth="0.9" strokeOpacity="0.88" />
-        <ellipse cx="0" cy="0" rx="5" ry="19" fill="none" stroke="#9780FF" strokeWidth="0.9" strokeOpacity="0.88" />
+        <ellipse cx="0" cy="0" rx="25" ry="5" fill="none" stroke="#DFC191" strokeWidth="0.9" strokeOpacity="0.88" />
+        <ellipse cx="0" cy="0" rx="5" ry="19" fill="none" stroke="#C8A878" strokeWidth="0.9" strokeOpacity="0.88" />
         <circle cx="0" cy="0" r="2.6" fill="#FFFFFF" />
       </svg>
     )}
@@ -181,11 +180,11 @@ const ConstellationWireframe: React.FC = () => (
     <path
       d="M90 10 L122 158 L14 58 L166 58 L58 158 Z"
       fill="none"
-      stroke="#DDB5FC"
+      stroke="#DFC191"
       strokeWidth="1"
       strokeLinejoin="round"
     />
-    <circle cx="90" cy="90" r="58" fill="none" stroke="#9780FF" strokeWidth="0.8" strokeDasharray="3 4" />
+    <circle cx="90" cy="90" r="58" fill="none" stroke="#C8A878" strokeWidth="0.8" strokeDasharray="3 4" />
   </svg>
 );
 
@@ -193,19 +192,19 @@ const CosmicMeshOrbSvg: React.FC = () => (
   <svg
     viewBox="0 0 520 520"
     aria-hidden="true"
-    className="pointer-events-none select-none w-[310px] sm:w-[440px] lg:w-[510px] h-auto drop-shadow-[0_0_85px_rgba(123,92,224,0.52)]"
+    className="pointer-events-none select-none w-[310px] sm:w-[440px] lg:w-[510px] h-auto"
   >
     <defs>
       <radialGradient id="scOrbBody" cx="38%" cy="28%" r="68%">
-        <stop offset="0%" stopColor="#F5DCFF" stopOpacity="0.96" />
-        <stop offset="26%" stopColor="#9780FF" stopOpacity="0.92" />
-        <stop offset="58%" stopColor="#4700D6" stopOpacity="0.88" />
-        <stop offset="86%" stopColor="#1A0E38" stopOpacity="0.95" />
+        <stop offset="0%" stopColor="#F4F1EA" stopOpacity="0.22" />
+        <stop offset="30%" stopColor="#DFC191" stopOpacity="0.18" />
+        <stop offset="62%" stopColor="#6E5A3D" stopOpacity="0.16" />
+        <stop offset="88%" stopColor="#141417" stopOpacity="0.88" />
         <stop offset="100%" stopColor="#0C0B0C" stopOpacity="0" />
       </radialGradient>
-      <pattern id="scMeshDots" width="12" height="12" patternUnits="userSpaceOnUse">
-        <circle cx="2" cy="2" r="1.05" fill="#EDC5FC" fillOpacity="0.28" />
-        <circle cx="8" cy="8" r="0.85" fill="#FFFFFF" fillOpacity="0.18" />
+      <pattern id="scMeshDots" width="14" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="0.9" fill="#DFC191" fillOpacity="0.22" />
+        <circle cx="9" cy="9" r="0.7" fill="#F4F1EA" fillOpacity="0.14" />
       </pattern>
       <clipPath id="scBlobClip">
         <path d="M262,48 C342,42 426,92 448,168 C470,244 454,344 394,404 C334,464 228,478 152,432 C76,386 42,296 58,208 C74,120 182,54 262,48 Z" />
@@ -224,7 +223,7 @@ const CosmicMeshOrbSvg: React.FC = () => (
           ry={ry * 0.55}
           transform={`rotate(${-22 + i * 9} 260 260)`}
           fill="none"
-          stroke="#EDC5FC"
+          stroke="#DFC191"
           strokeOpacity="0.16"
           strokeWidth="1.1"
         />
@@ -449,7 +448,7 @@ export const LandingPage: React.FC<Props> = ({
             aria-label="Oceanology Home"
           >
             <SeedOfLifeMark size={28} animated={floralMotion} />
-            <span className="hidden sm:inline font-scDisplay font-semibold text-base tracking-[-0.03em] text-white group-hover:text-[#EDC5FC] transition">
+            <span className="hidden sm:inline font-scDisplay font-semibold text-base tracking-[-0.03em] text-white group-hover:text-[#DFC191] transition">
               oceanology
             </span>
           </button>
@@ -499,11 +498,11 @@ export const LandingPage: React.FC<Props> = ({
                 title={t('Toggle cosmic motion', 'कस्मिक एनिमेसन अन/अफ')}
                 className={`hidden xl:inline-flex items-center justify-center w-8 h-8 rounded-lg border text-xs transition ${
                   floralMotion
-                    ? 'border-[#DDB5FC]/45 bg-[#9780FF]/20 text-[#EDC5FC]'
+                    ? 'border-[#DFC191]/45 bg-[#C8A878]/20 text-[#DFC191]'
                     : 'border-white/15 bg-white/[0.05] text-white/65'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <Compass className="w-3.5 h-3.5" />
               </button>
             )}
 
@@ -515,7 +514,7 @@ export const LandingPage: React.FC<Props> = ({
                 title={t('Toggle larger reading text', 'ठूलो अक्षर आकार')}
                 className={`hidden md:inline-flex items-center justify-center h-8 px-2.5 rounded-lg border text-xs font-semibold transition ${
                   largeText
-                    ? 'border-[#DDB5FC]/55 bg-[#9780FF]/20 text-white'
+                    ? 'border-[#DFC191]/55 bg-[#C8A878]/20 text-white'
                     : 'border-white/15 bg-white/[0.05] text-white/75 hover:text-white'
                 }`}
               >
@@ -543,8 +542,8 @@ export const LandingPage: React.FC<Props> = ({
           <div className="max-w-[1320px] mx-auto relative">
             {/* Monumental Brand Wordmark & Subtitle */}
             <div className="text-center max-w-4xl mx-auto space-y-2.5 sm:space-y-3.5 relative z-20">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#DDB5FC]/35 bg-white/[0.05] text-[11px] sm:text-xs font-medium text-[#EDC5FC] tracking-wide">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#EDC5FC] animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#DFC191]/35 bg-white/[0.05] text-[11px] sm:text-xs font-medium text-[#DFC191] tracking-wide">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#DFC191]" />
                 <span>
                   {t(
                     'Daily Vibe • Love Match • Best Cities & Free PDF Report',
@@ -572,14 +571,14 @@ export const LandingPage: React.FC<Props> = ({
                 <CosmicMeshOrbSvg />
               </div>
 
-              {/* 3D-Tilted Interactive Cosmic Phone Mockup */}
-              <div className="relative z-20 sc-animate-float w-[280px] sm:w-[318px] rounded-[42px] p-[9px] bg-gradient-to-b from-[#695B86] via-[#272235] to-[#121018] shadow-[0_38px_95px_rgba(0,0,0,0.88),0_0_50px_rgba(123,92,224,0.3)] border border-white/20">
-                <div className="rounded-[34px] bg-gradient-to-b from-[#0E0B16] via-[#130E24] to-[#0A090F] px-4 pt-3 pb-4 text-white relative overflow-hidden">
+              {/* Editorial Device Preview */}
+              <div className="relative z-20 sc-animate-float w-[280px] sm:w-[318px] rounded-[42px] p-[9px] bg-gradient-to-b from-[#3A3734] via-[#1C1B1A] to-[#101012] shadow-[0_32px_72px_rgba(0,0,0,0.82)] border border-white/15">
+                <div className="rounded-[34px] bg-[#101012] px-4 pt-3 pb-4 text-white relative overflow-hidden">
                   {/* Dynamic Island + Status Row */}
                   <div className="flex items-center justify-between text-[11px] font-semibold text-white/80 mb-3 tabular-nums">
                     <span>{panchangReport.sunriseTime}</span>
                     <div className="w-20 h-4 rounded-full bg-black border border-white/10" />
-                    <span className="inline-flex items-center gap-1 text-[#EDC5FC]">
+                    <span className="inline-flex items-center gap-1 text-[#DFC191]">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                       {t('LIVE', 'प्रत्यक्ष')}
                     </span>
@@ -588,8 +587,8 @@ export const LandingPage: React.FC<Props> = ({
                   {/* Personalized Greeting */}
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#EDC5FC] via-[#9780FF] to-[#4700D6] p-[1.5px] shrink-0">
-                        <div className="w-full h-full rounded-full bg-[#130F21] flex items-center justify-center text-xs font-bold text-[#EDC5FC]">
+                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#DFC191] via-[#C8A878] to-[#7A6240] p-[1.5px] shrink-0">
+                        <div className="w-full h-full rounded-full bg-[#141417] flex items-center justify-center text-xs font-bold text-[#DFC191]">
                           {(profile.firstName || 'A').slice(0, 1).toUpperCase()}
                         </div>
                       </div>
@@ -615,10 +614,9 @@ export const LandingPage: React.FC<Props> = ({
 
                   {/* Glowing Violet-Orchid Frequency / Readiness Ring */}
                   <div className="relative my-3 py-3 flex items-center justify-center">
-                    <div className="absolute w-44 h-44 rounded-full bg-[#7B5CE0]/35 blur-2xl pointer-events-none" />
-                    <div className="relative w-40 h-40 rounded-full border border-[#EDC5FC]/65 shadow-[0_0_34px_rgba(151,128,255,0.55),inset_0_0_26px_rgba(237,197,252,0.28)] flex flex-col items-center justify-center text-center px-3 bg-radial from-[#26184B]/80 to-[#0E0B17]/90">
-                      <div className="absolute inset-2 rounded-full border border-[#9780FF]/35 pointer-events-none" />
-                      <span className="text-[10px] uppercase tracking-wider text-[#EDC5FC]/85 font-medium">
+                    <div className="relative w-40 h-40 rounded-full border border-[#DFC191]/55 flex flex-col items-center justify-center text-center px-3 bg-[#141417]">
+                      <div className="absolute inset-2 rounded-full border border-[#C8A878]/35 pointer-events-none" />
+                      <span className="text-[10px] uppercase tracking-wider text-[#DFC191]/85 font-medium">
                         {t('Today’s Alignment', 'आजको मुहूर्त अंक')}
                       </span>
                       <div className="text-3xl font-bold tracking-tight text-white tabular-nums mt-0.5">
@@ -628,7 +626,7 @@ export const LandingPage: React.FC<Props> = ({
                       <button
                         type="button"
                         onClick={() => onNavigate('HORAI')}
-                        className="mt-2 px-3 py-0.5 rounded-full text-[10.5px] font-semibold bg-white/10 hover:bg-white/20 border border-[#EDC5FC]/45 text-[#EDC5FC] transition"
+                        className="mt-2 px-3 py-0.5 rounded-full text-[10.5px] font-semibold bg-white/10 hover:bg-white/20 border border-[#DFC191]/45 text-[#DFC191] transition"
                       >
                         {activeHoraiDisp.horaiName}
                       </button>
@@ -656,7 +654,7 @@ export const LandingPage: React.FC<Props> = ({
                             'तपाईंको १०-अध्याय जीवन दर्पण'
                           )}
                         </div>
-                        <span className="w-5 h-5 rounded-full bg-[#9780FF] text-[#0C0B0C] text-[10px] font-bold flex items-center justify-center shrink-0">
+                        <span className="w-5 h-5 rounded-full bg-[#C8A878] text-[#0C0B0C] text-[10px] font-bold flex items-center justify-center shrink-0">
                           10
                         </span>
                       </div>
@@ -687,7 +685,7 @@ export const LandingPage: React.FC<Props> = ({
                       onClick={() => onNavigate('HORAI')}
                       className="flex flex-col items-center gap-0.5 hover:text-white transition"
                     >
-                      <Clock className="w-3.5 h-3.5 text-[#EDC5FC]" />
+                      <Clock className="w-3.5 h-3.5 text-[#DFC191]" />
                       <span>{t('Horai', 'होरा')}</span>
                     </button>
                     <button
@@ -702,9 +700,9 @@ export const LandingPage: React.FC<Props> = ({
                       type="button"
                       onClick={() => scrollToSection('sc-studio')}
                       aria-label="Jump to interactive birth studio"
-                      className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#4700D6] via-[#9780FF] to-[#EDC5FC] flex items-center justify-center shadow-[0_0_16px_rgba(151,128,255,0.7)]"
+                      className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#7A6240] via-[#C8A878] to-[#DFC191] flex items-center justify-center shadow-[0_0_16px_rgba(223,193,145,0.7)]"
                     >
-                      <Sparkles className="w-4 h-4 text-white" />
+                      <Compass className="w-4 h-4 text-white" />
                     </button>
                     <button
                       type="button"
@@ -725,7 +723,7 @@ export const LandingPage: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('HORAI')}
-                className="sc-dock-pod group pointer-events-auto text-left p-4 sm:px-5 sm:py-4 max-w-md w-full md:w-auto hover:border-[#DDB5FC]/45 hover:shadow-[0_22px_56px_rgba(123,92,224,0.28)] transition-all"
+                className="sc-dock-pod group pointer-events-auto text-left p-4 sm:px-5 sm:py-4 max-w-md w-full md:w-auto hover:border-[#DFC191]/45 hover:shadow-[0_22px_56px_rgba(184,155,106,0.28)] transition-all"
               >
                 <div className="flex items-center justify-between gap-3 text-xs font-semibold text-white tabular-nums">
                   <div className="flex items-center gap-2 min-w-0">
@@ -740,13 +738,13 @@ export const LandingPage: React.FC<Props> = ({
                     <span className="text-white/75 shrink-0">
                       {t(`Live in ${cityDisplay}:`, `${cityDisplay} मा प्रत्यक्ष होरा:`)}
                     </span>
-                    <span className="text-[#EDC5FC] font-bold truncate">
+                    <span className="text-[#DFC191] font-bold truncate">
                       {lang === 'ne'
                         ? `${activeHoraiDisp.horaiName} (${activeHoraiDisp.lordLabel})`
                         : `${activeHoraiDisp.lordLabel} Hora (${activeHoraiDisp.horaiName})`}
                     </span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-white/45 group-hover:text-[#EDC5FC] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-white/45 group-hover:text-[#DFC191] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
                 </div>
                 <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/65 tabular-nums">
                   <span>
@@ -794,7 +792,7 @@ export const LandingPage: React.FC<Props> = ({
         <section className="py-16 sm:py-24 px-4 sm:px-8 relative overflow-hidden">
           <div className="max-w-[1080px] mx-auto text-center space-y-10 sm:space-y-12">
             <div className="flex justify-center">
-              <div className="p-3.5 rounded-full bg-white/[0.03] border border-white/10 shadow-[0_0_40px_rgba(151,128,255,0.18)]">
+              <div className="p-3.5 rounded-full bg-white/[0.03] border border-white/10 shadow-[0_0_40px_rgba(223,193,145,0.18)]">
                 <SeedOfLifeMark size={52} animated={floralMotion} />
               </div>
             </div>
@@ -809,7 +807,7 @@ export const LandingPage: React.FC<Props> = ({
               <span className="block mt-1.5 sm:mt-2">
                 {t('Stars', 'नक्षत्र')}
                 <InlineOrbitalPill variant="infinity" />
-                <span className="font-scSerif italic font-normal text-[#EDC5FC]">
+                <span className="font-scSerif italic font-normal text-[#DFC191]">
                   {t('Master', 'चिनौं')}
                 </span>
               </span>
@@ -841,13 +839,11 @@ export const LandingPage: React.FC<Props> = ({
         {/* ==================== 3. INTERACTIVE LIVE BIRTH & COSMIC TIMING STUDIO ==================== */}
         <section id="sc-studio" className="scroll-mt-24 py-8 sm:py-14 px-4 sm:px-8">
           <div className="max-w-[1280px] mx-auto sc-card-iridescent p-5 sm:p-8 lg:p-10 relative overflow-hidden">
-            {/* Ambient Nebula Corner Glow */}
-            <div className="pointer-events-none absolute -top-28 -left-24 w-96 h-96 rounded-full bg-[#7B5CE0]/20 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-28 -right-24 w-96 h-96 rounded-full bg-[#E73825]/12 blur-3xl" />
+            {/* Subtle Editorial Surface */}
 
             <div className="relative z-10 flex flex-wrap items-end justify-between gap-4 mb-6 sm:mb-8">
               <div className="space-y-1.5 max-w-2xl">
-                <div className="text-xs sm:text-sm font-semibold text-[#9780FF] tracking-wide uppercase">
+                <div className="text-xs sm:text-sm font-semibold text-[#C8A878] tracking-wide uppercase">
                   {t(
                     'Interactive Cosmic Studio • Live Calculation',
                     'प्रत्यक्ष जन्म कुण्डली र शुभ साइत स्टुडियो'
@@ -880,10 +876,10 @@ export const LandingPage: React.FC<Props> = ({
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
                     <span className="text-sm font-semibold text-white inline-flex items-center gap-2">
-                      <Compass className="w-4 h-4 text-[#DDB5FC]" />
+                      <Compass className="w-4 h-4 text-[#DFC191]" />
                       {t('Birth Coordinates', 'जन्म विवरण')}
                     </span>
-                    <span className="text-xs text-[#DDB5FC] tabular-nums">
+                    <span className="text-xs text-[#DFC191] tabular-nums">
                       {t(
                         `Life Path #${numerologyReport.lifePath.final} • Year #${numerologyReport.personalYear.final}`,
                         `मूलांक #${numerologyReport.lifePath.final} • व्यक्तिगत वर्ष #${numerologyReport.personalYear.final}`
@@ -994,7 +990,7 @@ export const LandingPage: React.FC<Props> = ({
                       onChange={(e) =>
                         onProfileChange({ ...profile, unknownTime: e.target.checked })
                       }
-                      className="rounded border-white/25 bg-[#121018] text-[#9780FF] focus:ring-[#9780FF]"
+                      className="rounded border-white/25 bg-[#121018] text-[#C8A878] focus:ring-[#C8A878]"
                     />
                     <span>
                       {t(
@@ -1008,7 +1004,7 @@ export const LandingPage: React.FC<Props> = ({
                   <div className="space-y-2 pt-1">
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="text-white/80 font-medium inline-flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-[#DDB5FC] shrink-0" />
+                        <MapPin className="w-3.5 h-3.5 text-[#DFC191] shrink-0" />
                         <span>
                           {cityDisplay}, {countryDisplay}
                         </span>
@@ -1016,7 +1012,7 @@ export const LandingPage: React.FC<Props> = ({
                       <button
                         type="button"
                         onClick={() => setShowCitySearch(!showCitySearch)}
-                        className="text-[#DDB5FC] font-semibold hover:underline"
+                        className="text-[#DFC191] font-semibold hover:underline"
                       >
                         {showCitySearch
                           ? t('Done', 'बन्द गर्नुहोस्')
@@ -1035,7 +1031,7 @@ export const LandingPage: React.FC<Props> = ({
                               onClick={() => onProfileChange({ ...profile, location: city })}
                               className={`h-8 px-2 rounded-lg text-xs font-medium transition truncate border ${
                                 active
-                                  ? 'bg-[#9780FF]/25 border-[#DDB5FC]/65 text-white font-semibold'
+                                  ? 'bg-[#C8A878]/25 border-[#DFC191]/65 text-white font-semibold'
                                   : 'bg-white/[0.04] border-white/10 text-white/70 hover:text-white hover:border-white/25'
                               }`}
                             >
@@ -1072,7 +1068,7 @@ export const LandingPage: React.FC<Props> = ({
                     </div>
                     <div className="rounded-xl bg-black/35 border border-white/10 px-3 py-2.5">
                       <div className="text-[11px] text-white/55">{t('Active Dasha', 'हालको दशा')}</div>
-                      <div className="text-xs sm:text-sm font-semibold text-[#EDC5FC] truncate mt-0.5">
+                      <div className="text-xs sm:text-sm font-semibold text-[#DFC191] truncate mt-0.5">
                         {trPlanet(vedicReport.activeMahadasha.lord, lang)}–
                         {trPlanet(vedicReport.activeAntardasha.lord, lang)}
                       </div>
@@ -1101,7 +1097,7 @@ export const LandingPage: React.FC<Props> = ({
                       onClick={handleQuickPdf}
                       className="sc-btn-glass text-xs sm:text-sm disabled:opacity-60"
                     >
-                      <Download className="w-4 h-4 text-[#EDC5FC] shrink-0" />
+                      <Download className="w-4 h-4 text-[#DFC191] shrink-0" />
                       <span>
                         {pdfDownloading
                           ? t('Building PDF…', 'PDF बन्दैछ…')
@@ -1113,7 +1109,7 @@ export const LandingPage: React.FC<Props> = ({
                       onClick={() => onNavigate('OBSERVATORY', { studioTab: 'SYNTHESIS' })}
                       className="sc-btn-glass text-xs sm:text-sm"
                     >
-                      <Layers className="w-4 h-4 text-[#EDC5FC] shrink-0" />
+                      <Layers className="w-4 h-4 text-[#DFC191] shrink-0" />
                       <span>{t('Open Full Workspace', 'पूर्ण ड्यासबोर्ड')}</span>
                     </button>
                   </div>
@@ -1124,7 +1120,7 @@ export const LandingPage: React.FC<Props> = ({
               <div className="lg:col-span-7 rounded-2xl bg-white/[0.035] border border-white/10 p-5 sm:p-6 flex flex-col justify-between gap-5">
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
                   <div className="flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-[#DDB5FC] shrink-0" />
+                    <Activity className="w-4 h-4 text-[#DFC191] shrink-0" />
                     <span className="text-sm font-semibold text-white">
                       {t(`Today’s Timing — ${cityDisplay}`, `आजको शुभ साइत — ${cityDisplay}`)}
                     </span>
@@ -1239,7 +1235,7 @@ export const LandingPage: React.FC<Props> = ({
                 <div className="rounded-xl bg-black/30 border border-white/10 p-3.5 sm:p-4 space-y-2">
                   <div className="text-xs sm:text-sm font-semibold text-white">
                     {t('10-Day Cosmic Timing Curve', '१०-दिने शुभ समय रेखा')} —{' '}
-                    <span className="text-[#EDC5FC]">
+                    <span className="text-[#DFC191]">
                       {trActionTitle(liveEval.action.id, liveEval.action.title, lang)}
                     </span>
                   </div>
@@ -1257,7 +1253,7 @@ export const LandingPage: React.FC<Props> = ({
                         onClick={() =>
                           onNavigate('WHAT_HAPPENS_IF', { actionId: previewActionId })
                         }
-                        className="text-xs font-semibold text-[#DDB5FC] hover:underline inline-flex items-center gap-1"
+                        className="text-xs font-semibold text-[#DFC191] hover:underline inline-flex items-center gap-1"
                       >
                         <span>
                           {t('Test all 20 life decisions →', 'सबै २० जीवन निर्णयहरू जाँच्नुहोस् →')}
@@ -1380,7 +1376,7 @@ export const LandingPage: React.FC<Props> = ({
 
                   <div className="relative z-10 flex items-center justify-between gap-3 mb-7">
                     {/* Lavender Sacred Geometry Circle Badge */}
-                    <div className="w-12 h-12 rounded-full border border-[#DDB5FC]/55 bg-[#9780FF]/10 flex items-center justify-center text-[#EDC5FC]">
+                    <div className="w-12 h-12 rounded-full border border-[#DFC191]/55 bg-[#C8A878]/10 flex items-center justify-center text-[#DFC191]">
                       {i === 0 && (
                         <svg viewBox="-16 -16 32 32" className="w-6 h-6">
                           <polygon points="0,-11 9.5,5.5 -9.5,5.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
@@ -1410,13 +1406,13 @@ export const LandingPage: React.FC<Props> = ({
                   </div>
 
                   <div className="relative z-10 space-y-3">
-                    <h3 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-white group-hover:text-[#EDC5FC] transition leading-snug">
+                    <h3 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-white group-hover:text-[#DFC191] transition leading-snug">
                       {card.title}
                     </h3>
                     <p className="text-sm sm:text-[15px] text-white/65 leading-relaxed">
                       {card.desc}
                     </p>
-                    <div className="pt-2 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#DDB5FC]">
+                    <div className="pt-2 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#DFC191]">
                       <span>{card.cta}</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -1437,18 +1433,18 @@ export const LandingPage: React.FC<Props> = ({
             >
               <div className="relative w-full max-w-[280px] rounded-3xl bg-[#17151E] border border-white/[0.08] p-6 pt-8 flex flex-col items-center">
                 {/* Top-Left Mini Frequency Badge */}
-                <div className="absolute -top-3 -left-3 w-10 h-10 rounded-full bg-[#1C1926] border border-[#DDB5FC]/45 flex items-center justify-center text-[#EDC5FC]">
+                <div className="absolute -top-3 -left-3 w-10 h-10 rounded-full bg-[#1C1926] border border-[#DFC191]/45 flex items-center justify-center text-[#DFC191]">
                   <Activity className="w-4 h-4" />
                 </div>
 
                 {/* Concentric Lavender Ellipses */}
                 <svg viewBox="0 0 200 130" className="w-44 h-auto" aria-hidden="true">
-                  <ellipse cx="100" cy="62" rx="76" ry="48" fill="none" stroke="#DDB5FC" strokeOpacity="0.32" strokeWidth="1" />
-                  <ellipse cx="100" cy="70" rx="54" ry="34" fill="none" stroke="#DDB5FC" strokeOpacity="0.52" strokeWidth="1" />
-                  <ellipse cx="100" cy="78" rx="34" ry="21" fill="none" stroke="#EDC5FC" strokeOpacity="0.78" strokeWidth="1.2" />
+                  <ellipse cx="100" cy="62" rx="76" ry="48" fill="none" stroke="#DFC191" strokeOpacity="0.32" strokeWidth="1" />
+                  <ellipse cx="100" cy="70" rx="54" ry="34" fill="none" stroke="#DFC191" strokeOpacity="0.52" strokeWidth="1" />
+                  <ellipse cx="100" cy="78" rx="34" ry="21" fill="none" stroke="#DFC191" strokeOpacity="0.78" strokeWidth="1.2" />
                 </svg>
 
-                <div className="-mt-6 w-9 h-9 rounded-full bg-[#DDB5FC] text-[#0C0B0C] flex items-center justify-center font-bold text-xs shadow-[0_0_24px_rgba(221,181,252,0.55)]">
+                <div className="-mt-6 w-9 h-9 rounded-full bg-[#DFC191] text-[#0C0B0C] flex items-center justify-center font-bold text-xs shadow-[0_0_24px_rgba(223,193,145,0.55)]">
                   ✦
                 </div>
 
@@ -1463,7 +1459,7 @@ export const LandingPage: React.FC<Props> = ({
               </div>
 
               <div className="space-y-2 max-w-xs">
-                <h3 className="text-xl sm:text-2xl font-medium text-white group-hover:text-[#EDC5FC] transition">
+                <h3 className="text-xl sm:text-2xl font-medium text-white group-hover:text-[#DFC191] transition">
                   {t('24-Hour Graha Horai Sessions', '२४-पत्रे ग्रह होरा र गौरी घडी')}
                 </h3>
                 <p className="text-sm text-white/65 leading-relaxed">
@@ -1497,16 +1493,16 @@ export const LandingPage: React.FC<Props> = ({
 
               {/* Multi-Ring Iridescent Portal */}
               <div className="relative py-4 flex items-center justify-center w-full max-w-[300px]">
-                <div className="w-full rounded-[56px] p-[1px] bg-gradient-to-r from-[#E73825]/65 via-[#7B5CE0]/70 to-[#DDB5FC]/45">
+                <div className="w-full rounded-[56px] p-[1px] bg-gradient-to-r from-[#E73825]/65 via-[#9E7F52]/70 to-[#DFC191]/45">
                   <div className="rounded-[55px] bg-[#0D0C10] p-3.5">
-                    <div className="rounded-[44px] p-[1px] bg-gradient-to-r from-[#E73825]/55 via-[#7B5CE0]/65 to-[#9780FF]/45">
+                    <div className="rounded-[44px] p-[1px] bg-gradient-to-r from-[#DFC191]/35 via-[#B89B6A]/40 to-[#DFC191]/25">
                       <div className="rounded-[43px] bg-[#0D0C10] p-3.5">
-                        <div className="rounded-[34px] p-[1px] bg-gradient-to-r from-[#E73825]/45 to-[#9780FF]/65">
+                        <div className="rounded-[34px] p-[1px] bg-gradient-to-r from-[#E73825]/45 to-[#C8A878]/65">
                           <div className="rounded-[33px] bg-[#14121A] px-5 py-4 flex items-center justify-center relative">
                             <button
                               type="button"
                               onClick={() => onNavigate('FULL_REPORT')}
-                              className="px-5 py-2.5 rounded-full bg-white/[0.08] hover:bg-white hover:text-[#0C0B0C] text-white text-xs sm:text-sm font-semibold border border-white/15 transition shadow-[0_0_24px_rgba(123,92,224,0.3)]"
+                              className="px-5 py-2.5 rounded-full bg-white/[0.08] hover:bg-white hover:text-[#0C0B0C] text-white text-xs sm:text-sm font-semibold border border-white/15 transition shadow-[0_0_24px_rgba(184,155,106,0.3)]"
                             >
                               {t('Start Full Reading', 'पूर्ण रिपोर्ट खोल्नुहोस्')}
                             </button>
@@ -1520,19 +1516,19 @@ export const LandingPage: React.FC<Props> = ({
                 {/* Orbiting Sacred Vector Nodes */}
                 <span
                   aria-hidden="true"
-                  className="absolute -top-1 left-7 w-8 h-8 rounded-full bg-[#241F2E] border border-white/15 flex items-center justify-center text-[#EDC5FC]"
+                  className="absolute -top-1 left-7 w-8 h-8 rounded-full bg-[#241F2E] border border-white/15 flex items-center justify-center text-[#DFC191]"
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <Compass className="w-3.5 h-3.5" />
                 </span>
                 <span
                   aria-hidden="true"
-                  className="absolute top-1/2 -translate-y-1/2 right-4 w-9 h-9 rounded-full bg-[#DDB5FC] text-[#0C0B0C] flex items-center justify-center shadow-lg"
+                  className="absolute top-1/2 -translate-y-1/2 right-4 w-9 h-9 rounded-full bg-[#DFC191] text-[#0C0B0C] flex items-center justify-center shadow-lg"
                 >
                   <Compass className="w-4 h-4" />
                 </span>
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#221D2B] border border-[#DDB5FC]/40 flex items-center justify-center text-[#EDC5FC]"
+                  className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#221D2B] border border-[#DFC191]/40 flex items-center justify-center text-[#DFC191]"
                 >
                   <SeedOfLifeMark size={18} />
                 </span>
@@ -1547,7 +1543,7 @@ export const LandingPage: React.FC<Props> = ({
                 className="p-7 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-5 cursor-pointer group"
               >
                 <div className="relative w-full sm:w-44 shrink-0 rounded-2xl bg-[#15131C] border border-white/[0.08] p-3.5">
-                  <span className="w-8 h-8 rounded-full bg-[#DDB5FC] text-[#0C0B0C] flex items-center justify-center mb-2">
+                  <span className="w-8 h-8 rounded-full bg-[#DFC191] text-[#0C0B0C] flex items-center justify-center mb-2">
                     <Scale className="w-4 h-4" />
                   </span>
                   <svg viewBox="0 0 160 82" className="w-full h-auto" aria-hidden="true">
@@ -1568,20 +1564,20 @@ export const LandingPage: React.FC<Props> = ({
                     <path
                       d="M 10 64 Q 44 38, 72 44 T 148 16"
                       fill="none"
-                      stroke="#9780FF"
+                      stroke="#C8A878"
                       strokeWidth="2"
                     />
                     <path
                       d="M 10 70 C 48 52, 86 58, 148 24"
                       fill="none"
-                      stroke="#EDC5FC"
+                      stroke="#DFC191"
                       strokeWidth="1.5"
                     />
                   </svg>
                 </div>
 
                 <div className="space-y-1.5">
-                  <h3 className="text-lg sm:text-xl font-medium text-white group-hover:text-[#EDC5FC] transition">
+                  <h3 className="text-lg sm:text-xl font-medium text-white group-hover:text-[#DFC191] transition">
                     {t('20-Decision Muhurta Intelligence', '२० जीवन-निर्णय र शुभ साइत')}
                   </h3>
                   <p className="text-sm text-white/65 leading-relaxed">
@@ -1603,19 +1599,19 @@ export const LandingPage: React.FC<Props> = ({
                     <span className="text-2xl font-bold text-white tabular-nums leading-none">
                       {panchangReport.bikramSambat.ApproxGate}
                     </span>
-                    <span className="px-2 py-0.5 rounded-lg bg-[#DDB5FC] text-[#0C0B0C] text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-lg bg-[#DFC191] text-[#0C0B0C] text-[10px] font-bold">
                       {t('B.S.', 'वि.सं.')}
                     </span>
                   </div>
                   <div className="text-[11px] text-white/75 truncate">
                     {panchangReport.bikramSambat.formatted}
                   </div>
-                  <div className="text-[11px] text-[#EDC5FC] font-medium truncate">
+                  <div className="text-[11px] text-[#DFC191] font-medium truncate">
                     {trNakshatra(panchangReport.nakshatra.name, lang)} •{' '}
                     {trVara(panchangReport.vara.name, lang)}
                   </div>
                   <div className="pt-1 flex items-center justify-between gap-1">
-                    <span className="px-2 py-0.5 rounded-full border border-[#DDB5FC]/45 text-[10px] text-[#EDC5FC]">
+                    <span className="px-2 py-0.5 rounded-full border border-[#DFC191]/45 text-[10px] text-[#DFC191]">
                       {panchangReport.sunriseTime}
                     </span>
                     <span className="text-[10px] text-emerald-400 font-semibold">
@@ -1625,7 +1621,7 @@ export const LandingPage: React.FC<Props> = ({
                 </div>
 
                 <div className="space-y-1.5">
-                  <h3 className="text-lg sm:text-xl font-medium text-white group-hover:text-[#EDC5FC] transition">
+                  <h3 className="text-lg sm:text-xl font-medium text-white group-hover:text-[#DFC191] transition">
                     {t('Daily Nepali Patro & 28 Stars', 'दैनिक नेपाली पञ्चाङ्ग र २८ नक्षत्र')}
                   </h3>
                   <p className="text-sm text-white/65 leading-relaxed">
@@ -1645,11 +1641,11 @@ export const LandingPage: React.FC<Props> = ({
           {/* SHOWCASE 1: For Individuals — Live 5-Domain Life Blueprint Preview */}
           <div className="max-w-[1280px] mx-auto sc-card-iridescent sc-starfield p-6 sm:p-10 lg:p-14 relative overflow-hidden">
             {/* Diagonal Cosmic Violet Beam */}
-            <div className="pointer-events-none absolute -right-20 top-0 bottom-0 w-[440px] bg-gradient-to-tr from-[#4700D6]/35 via-[#7B5CE0]/25 to-transparent blur-3xl" />
+            <div className="hidden" aria-hidden="true" />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-6 space-y-5">
-                <div className="text-sm font-medium text-[#9780FF]">
+                <div className="text-sm font-medium text-[#C8A878]">
                   {t(
                     'For Individuals • 10-Chapter Commercial Life Dossier',
                     'व्यक्तिगत प्रयोजनका लागि • १०-अध्याय बृहत् जीवन दर्पण'
@@ -1686,7 +1682,7 @@ export const LandingPage: React.FC<Props> = ({
                     onClick={handleQuickPdf}
                     className="sc-btn-glass text-sm disabled:opacity-60"
                   >
-                    <Download className="w-4 h-4 text-[#EDC5FC]" />
+                    <Download className="w-4 h-4 text-[#DFC191]" />
                     <span>
                       {pdfDownloading
                         ? t('Exporting PDF…', 'PDF बन्दैछ…')
@@ -1700,7 +1696,7 @@ export const LandingPage: React.FC<Props> = ({
               <div className="lg:col-span-6 rounded-3xl bg-[#12101A]/90 border border-white/15 p-5 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.65)] space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
                   <div>
-                    <div className="text-xs uppercase tracking-wider text-[#EDC5FC] font-semibold">
+                    <div className="text-xs uppercase tracking-wider text-[#DFC191] font-semibold">
                       {t('Live 5-Domain Scorecard', 'तपाईंको ५-क्षेत्र जीवन स्कोरकार्ड')}
                     </div>
                     <div className="text-base font-semibold text-white">
@@ -1710,7 +1706,7 @@ export const LandingPage: React.FC<Props> = ({
                       </span>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-[#9780FF]/20 border border-[#DDB5FC]/40 text-xs font-semibold text-[#EDC5FC] tabular-nums">
+                  <span className="px-2.5 py-1 rounded-full bg-[#C8A878]/20 border border-[#DFC191]/40 text-xs font-semibold text-[#DFC191] tabular-nums">
                     {t(
                       `Age ${nextMaturityMilestone.maturityAge} (${nextMaturityMilestone.calendarYear})`,
                       `उमेर ${nextMaturityMilestone.maturityAge} (${nextMaturityMilestone.calendarYear})`
@@ -1723,14 +1719,14 @@ export const LandingPage: React.FC<Props> = ({
                     <div key={item.id} className="space-y-1">
                       <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
                         <span className="font-medium text-white truncate">{item.title}</span>
-                        <span className="font-bold text-[#EDC5FC] tabular-nums shrink-0">
+                        <span className="font-bold text-[#DFC191] tabular-nums shrink-0">
                           {item.score}/100 · {item.verdictLabel}
                         </span>
                       </div>
                       <div className="h-2 rounded-full bg-white/[0.08] overflow-hidden">
                         <div
                           style={{ width: `${item.score}%` }}
-                          className="h-full rounded-full bg-gradient-to-r from-[#7B5CE0] via-[#9780FF] to-[#EDC5FC]"
+                          className="h-full rounded-full bg-gradient-to-r from-[#9E7F52] via-[#C8A878] to-[#DFC191]"
                         />
                       </div>
                     </div>
@@ -1751,7 +1747,7 @@ export const LandingPage: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate('FULL_REPORT')}
-                    className="text-[#EDC5FC] font-semibold hover:underline inline-flex items-center gap-1"
+                    className="text-[#DFC191] font-semibold hover:underline inline-flex items-center gap-1"
                   >
                     <span>{t('Inspect all 10 chapters', 'सबै १० अध्याय हेर्नुहोस्')}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1763,11 +1759,11 @@ export const LandingPage: React.FC<Props> = ({
 
           {/* SHOWCASE 2: For Deep Seekers & Couples — 11-Module Observatory */}
           <div className="max-w-[1280px] mx-auto sc-card-iridescent sc-starfield p-6 sm:p-10 lg:p-14 relative overflow-hidden">
-            <div className="pointer-events-none absolute -left-20 top-0 bottom-0 w-[420px] bg-gradient-to-br from-[#E73825]/15 via-[#7B5CE0]/22 to-transparent blur-3xl" />
+            <div className="hidden" aria-hidden="true" />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-5 space-y-5">
-                <div className="text-sm font-medium text-[#DDB5FC]">
+                <div className="text-sm font-medium text-[#DFC191]">
                   {t(
                     'For Deep Seekers & Couples • Complete Observatory',
                     'गहिरो अध्ययन र जोडी मिलान • ११ विशेष स्टुडियो'
@@ -1802,7 +1798,7 @@ export const LandingPage: React.FC<Props> = ({
                     onClick={() => onNavigate('OBSERVATORY', { studioTab: 'SYNASTRY' })}
                     className="sc-btn-glass text-sm"
                   >
-                    <HeartHandshake className="w-4 h-4 text-[#EDC5FC]" />
+                    <HeartHandshake className="w-4 h-4 text-[#DFC191]" />
                     <span>{t('36-Guna Compatibility', '३६-गुण विवाह मिलान')}</span>
                   </button>
                 </div>
@@ -1811,37 +1807,37 @@ export const LandingPage: React.FC<Props> = ({
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {[
                   {
-                    icon: <Compass className="w-4 h-4 text-[#EDC5FC]" />,
+                    icon: <Compass className="w-4 h-4 text-[#DFC191]" />,
                     title: t('Vedic Kundali, D9 & SAV', 'वैदिक कुण्डली, नवांश र अष्टकवर्ग'),
                     sub: t('North/South styles + 337 bindu chart', 'उत्तर/दक्षिण शैली र ३३७ बिन्दु'),
                     onClick: () => onNavigate('OBSERVATORY', { studioTab: 'VEDIC_KP' }),
                   },
                   {
-                    icon: <HeartHandshake className="w-4 h-4 text-[#EDC5FC]" />,
+                    icon: <HeartHandshake className="w-4 h-4 text-[#DFC191]" />,
                     title: t('36-Guna Partner Synastry', '३६-गुण अष्टकूट विवाह मिलान'),
                     sub: t('8-Koota compatibility + dual wheel', '८-कूट गुण मिलान र द्वि-चक्र'),
                     onClick: () => onNavigate('OBSERVATORY', { studioTab: 'SYNASTRY' }),
                   },
                   {
-                    icon: <Globe className="w-4 h-4 text-[#EDC5FC]" />,
+                    icon: <Globe className="w-4 h-4 text-[#DFC191]" />,
                     title: t('World Relocation Map', 'विश्व एस्ट्रोकार्टोग्राफी नक्सा'),
                     sub: t('Career, wealth & peace lines worldwide', 'तपाईंका लागि फाप्ने विश्वका सहर'),
                     onClick: () => onNavigate('OBSERVATORY', { studioTab: 'ASTROCARTOGRAPHY' }),
                   },
                   {
-                    icon: <Hash className="w-4 h-4 text-[#EDC5FC]" />,
+                    icon: <Hash className="w-4 h-4 text-[#DFC191]" />,
                     title: t('25-Year Color Numerology', '२५-वर्षे अंक र कलर चार्ट'),
                     sub: t('Pythagorean & Chaldean cycles', 'मूलांक, भाग्यांक र व्यक्तिगत वर्ष'),
                     onClick: () => onNavigate('OBSERVATORY', { studioTab: 'NUMEROLOGY' }),
                   },
                   {
-                    icon: <Sparkles className="w-4 h-4 text-[#EDC5FC]" />,
+                    icon: <Compass className="w-4 h-4 text-[#DFC191]" />,
                     title: t('28 Birth Stars & 108 Padas', '२८ जन्म नक्षत्र र १०८ चरण'),
                     sub: t('Deities, Shaktis, remedies & padas', 'देवता, शक्ति, मन्त्र र चरण फल'),
                     onClick: () => onNavigate('NAKSHATRAS'),
                   },
                   {
-                    icon: <BookOpen className="w-4 h-4 text-[#EDC5FC]" />,
+                    icon: <BookOpen className="w-4 h-4 text-[#DFC191]" />,
                     title: t('18 Classical Astrology Books', '१८ शास्त्रीय ज्योतिष ग्रन्थ'),
                     sub: t('BPHS, Yogini, Bhrigu, Tajika & Agastya', 'पाराशर, योगिनी, भृगु, ताजक र अगस्त्य'),
                     onClick: () => onNavigate('CANON'),
@@ -1851,20 +1847,20 @@ export const LandingPage: React.FC<Props> = ({
                     key={tile.title}
                     type="button"
                     onClick={tile.onClick}
-                    className="text-left rounded-2xl bg-[#14121C]/90 hover:bg-[#1D1929] border border-white/12 hover:border-[#DDB5FC]/50 p-4 transition flex items-start justify-between gap-3 group"
+                    className="text-left rounded-2xl bg-[#14121C]/90 hover:bg-[#1D1929] border border-white/12 hover:border-[#DFC191]/50 p-4 transition flex items-start justify-between gap-3 group"
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="w-7 h-7 rounded-lg bg-[#9780FF]/15 border border-[#DDB5FC]/30 flex items-center justify-center shrink-0">
+                        <span className="w-7 h-7 rounded-lg bg-[#C8A878]/15 border border-[#DFC191]/30 flex items-center justify-center shrink-0">
                           {tile.icon}
                         </span>
-                        <span className="text-sm font-semibold text-white group-hover:text-[#EDC5FC] transition truncate">
+                        <span className="text-sm font-semibold text-white group-hover:text-[#DFC191] transition truncate">
                           {tile.title}
                         </span>
                       </div>
                       <p className="text-xs text-white/60 pl-9">{tile.sub}</p>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-white/40 group-hover:text-[#EDC5FC] shrink-0 mt-1 transition" />
+                    <ArrowUpRight className="w-4 h-4 text-white/40 group-hover:text-[#DFC191] shrink-0 mt-1 transition" />
                   </button>
                 ))}
               </div>

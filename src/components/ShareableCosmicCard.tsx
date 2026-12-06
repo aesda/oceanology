@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Check, Copy, Download, Share2, Sparkles, X } from 'lucide-react';
+import { Check, Copy, Download, Share2, X } from 'lucide-react';
 import { AppLanguage, toNepaliDigits, useLanguage } from '../i18n/i18n';
 
 export interface ShareCardPayload {
@@ -87,120 +87,95 @@ export async function renderShareCardPngDataUrl(
       ? '"Noto Sans Devanagari", "Wix Madefor Display", sans-serif'
       : '"Wix Madefor Display", "Inter", system-ui, sans-serif';
 
-  // 1. Deep Obsidian Sky Background
-  ctx.fillStyle = '#0C0B0C';
+  // 1. Editorial Matte Obsidian Paper Background (Zero Neon Purple Slop)
+  ctx.fillStyle = '#0F0F12';
   ctx.fillRect(0, 0, W, H);
 
-  // 2. Superconscious Violet-Orchid Nebula Glows
-  const topGlow = ctx.createRadialGradient(W * 0.5, H * 0.16, 40, W * 0.5, H * 0.16, 640);
-  topGlow.addColorStop(0, 'rgba(123, 92, 224, 0.52)');
-  topGlow.addColorStop(0.55, 'rgba(71, 0, 214, 0.22)');
-  topGlow.addColorStop(1, 'rgba(12, 11, 12, 0)');
+  // 2. Subtle Warm Champagne Top Light
+  const topGlow = ctx.createRadialGradient(W * 0.5, H * 0.14, 30, W * 0.5, H * 0.14, 560);
+  topGlow.addColorStop(0, 'rgba(223, 193, 145, 0.13)');
+  topGlow.addColorStop(1, 'rgba(15, 15, 18, 0)');
   ctx.fillStyle = topGlow;
   ctx.fillRect(0, 0, W, H);
 
-  const bottomGlow = ctx.createRadialGradient(W * 0.78, H * 0.85, 20, W * 0.78, H * 0.85, 480);
-  bottomGlow.addColorStop(
-    0,
-    payload.mode === 'LOVE_MATCH' ? 'rgba(236, 72, 153, 0.34)' : 'rgba(237, 197, 252, 0.22)'
-  );
-  bottomGlow.addColorStop(1, 'rgba(12, 11, 12, 0)');
-  ctx.fillStyle = bottomGlow;
-  ctx.fillRect(0, 0, W, H);
-
-  // 3. Subtle Starfield Dots
-  for (let i = 0; i < 64; i++) {
-    const sx = ((i * 197 + 73) % (W - 60)) + 30;
-    const sy = ((i * 311 + 41) % (H - 60)) + 30;
-    const sr = i % 5 === 0 ? 2.2 : 1.2;
-    ctx.fillStyle = i % 3 === 0 ? 'rgba(237, 197, 252, 0.45)' : 'rgba(255, 255, 255, 0.3)';
-    ctx.beginPath();
-    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // 4. Outer Glass Card Frame with Iridescent Border
-  const pad = 68;
-  drawRoundedRect(ctx, pad, pad, W - pad * 2, H - pad * 2, 48);
-  ctx.fillStyle = 'rgba(20, 16, 32, 0.74)';
+  // 4. Outer Printed Almanac Double-Hairline Frame
+  const pad = 64;
+  drawRoundedRect(ctx, pad, pad, W - pad * 2, H - pad * 2, 24);
+  ctx.fillStyle = '#151519';
   ctx.fill();
-  const borderGrad = ctx.createLinearGradient(pad, pad, W - pad, H - pad);
-  borderGrad.addColorStop(0, 'rgba(237, 197, 252, 0.55)');
-  borderGrad.addColorStop(0.5, 'rgba(151, 128, 255, 0.35)');
-  borderGrad.addColorStop(1, payload.mode === 'LOVE_MATCH' ? 'rgba(236, 72, 153, 0.55)' : 'rgba(231, 56, 37, 0.45)');
-  ctx.strokeStyle = borderGrad;
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(223, 193, 145, 0.34)';
+  ctx.lineWidth = 2;
   ctx.stroke();
 
-  // 5. Header Brand + Seed of Life Emblem
+  drawRoundedRect(ctx, pad + 14, pad + 14, W - (pad + 14) * 2, H - (pad + 14) * 2, 16);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // 5. Header Brand + Fine Astronomical Emblem
   const cx = W / 2;
   ctx.save();
   ctx.translate(cx, 152);
-  ctx.strokeStyle = 'rgba(237, 197, 252, 0.72)';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(223, 193, 145, 0.78)';
+  ctx.lineWidth = 1.6;
   ctx.beginPath();
-  ctx.arc(0, 0, 34, 0, Math.PI * 2);
+  ctx.arc(0, 0, 32, 0, Math.PI * 2);
   ctx.stroke();
   for (let a = 0; a < 6; a++) {
     const rad = (a * 60 * Math.PI) / 180;
     ctx.beginPath();
-    ctx.arc(Math.cos(rad) * 14, Math.sin(rad) * 14, 14, 0, Math.PI * 2);
+    ctx.arc(Math.cos(rad) * 13, Math.sin(rad) * 13, 13, 0, Math.PI * 2);
     ctx.stroke();
   }
   ctx.restore();
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#EDC5FC';
-  ctx.font = `600 26px ${fontStack}`;
-  ctx.fillText('OCEANOLOGY', cx, 224);
+  ctx.fillStyle = '#DFC191';
+  ctx.font = `600 22px ${fontStack}`;
+  ctx.fillText('OCEANOLOGY ALMANAC', cx, 224);
 
   // Title & Subtitle
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = `700 54px ${fontStack}`;
+  ctx.fillStyle = '#F4F1EA';
+  ctx.font = `600 52px ${fontStack}`;
   ctx.fillText(payload.title, cx, 304);
 
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
-  ctx.font = `500 28px ${fontStack}`;
+  ctx.fillStyle = '#B8B2A7';
+  ctx.font = `400 26px ${fontStack}`;
   ctx.fillText(payload.subtitle, cx, 354);
 
-  // 6. Luminous Score Ring
-  const ringY = 550;
-  const ringGlow = ctx.createRadialGradient(cx, ringY, 40, cx, ringY, 175);
-  ringGlow.addColorStop(
-    0,
-    payload.mode === 'LOVE_MATCH' ? 'rgba(236, 72, 153, 0.42)' : 'rgba(151, 128, 255, 0.45)'
-  );
-  ringGlow.addColorStop(1, 'rgba(12, 11, 12, 0)');
-  ctx.fillStyle = ringGlow;
-  ctx.beginPath();
-  ctx.arc(cx, ringY, 175, 0, Math.PI * 2);
-  ctx.fill();
-
+  // 6. Clean Engraved Score Ring (Zero Neon Blur)
+  const ringY = 548;
   ctx.beginPath();
   ctx.arc(cx, ringY, 134, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(14, 11, 24, 0.92)';
+  ctx.fillStyle = '#111114';
   ctx.fill();
-  ctx.lineWidth = 6;
-  ctx.strokeStyle = payload.mode === 'LOVE_MATCH' ? '#F472B6' : '#C4B5FD';
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = payload.mode === 'LOVE_MATCH' ? '#E5808E' : '#DFC191';
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(cx, ringY, 120, 0, Math.PI * 2);
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
   ctx.stroke();
 
   const scoreStr = `${lang === 'ne' ? toNepaliDigits(payload.scoreValue) : payload.scoreValue}%`;
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = `700 84px ${fontStack}`;
+  ctx.fillStyle = '#F4F1EA';
+  ctx.font = `600 80px ${fontStack}`;
   ctx.fillText(scoreStr, cx, ringY + 18);
 
-  ctx.fillStyle = '#EDC5FC';
-  ctx.font = `600 24px ${fontStack}`;
+  ctx.fillStyle = '#DFC191';
+  ctx.font = `500 23px ${fontStack}`;
   ctx.fillText(payload.scoreLabel, cx, ringY + 62);
 
-  // 7. Punchy Relatable Headline
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = `600 38px ${fontStack}`;
+  // 7. Clean Editorial Headline
+  ctx.fillStyle = '#F4F1EA';
+  ctx.font = `500 36px ${fontStack}`;
   const headlineLines = wrapCanvasText(ctx, `“${payload.headline}”`, W - 240, 3);
   let hy = 768;
   for (const line of headlineLines) {
     ctx.fillText(line, cx, hy);
-    hy += 52;
+    hy += 50;
   }
 
   // 8. 3 Identity Pills
@@ -210,38 +185,38 @@ export async function renderShareCardPngDataUrl(
   const pillW = (W - pad * 2 - 96 - pillGap * (pills.length - 1)) / Math.max(1, pills.length);
   pills.forEach((pText, idx) => {
     const px = pad + 48 + idx * (pillW + pillGap);
-    drawRoundedRect(ctx, px, pillY, pillW, 74, 22);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+    drawRoundedRect(ctx, px, pillY, pillW, 70, 12);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(221, 181, 252, 0.35)';
-    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.lineWidth = 1.4;
     ctx.stroke();
 
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = `600 24px ${fontStack}`;
-    ctx.fillText(pText, px + pillW / 2, pillY + 46);
+    ctx.fillStyle = '#F4F1EA';
+    ctx.font = `500 23px ${fontStack}`;
+    ctx.fillText(pText, px + pillW / 2, pillY + 44);
   });
 
-  // 9. Bottom Highlight Strip (Best City / Best Window)
-  drawRoundedRect(ctx, pad + 48, 1068, W - pad * 2 - 96, 114, 26);
-  ctx.fillStyle = 'rgba(151, 128, 255, 0.14)';
+  // 9. Bottom Highlight Strip
+  drawRoundedRect(ctx, pad + 48, 1066, W - pad * 2 - 96, 110, 14);
+  ctx.fillStyle = 'rgba(223, 193, 145, 0.08)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(151, 128, 255, 0.45)';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(223, 193, 145, 0.30)';
+  ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  ctx.fillStyle = '#EDC5FC';
-  ctx.font = `600 22px ${fontStack}`;
-  ctx.fillText(payload.highlightLabel, cx, 1110);
+  ctx.fillStyle = '#DFC191';
+  ctx.font = `600 21px ${fontStack}`;
+  ctx.fillText(payload.highlightLabel, cx, 1108);
 
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = `700 30px ${fontStack}`;
-  ctx.fillText(payload.highlightValue, cx, 1154);
+  ctx.fillStyle = '#F4F1EA';
+  ctx.font = `600 28px ${fontStack}`;
+  ctx.fillText(payload.highlightValue, cx, 1150);
 
   // 10. Footer Watermark
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-  ctx.font = `500 23px ${fontStack}`;
-  ctx.fillText(payload.footerTag, cx, 1244);
+  ctx.fillStyle = '#8E8980';
+  ctx.font = `500 22px ${fontStack}`;
+  ctx.fillText(payload.footerTag, cx, 1242);
 
   return canvas.toDataURL('image/png');
 }
@@ -319,69 +294,68 @@ export const ShareableCosmicCardModal: React.FC<ModalProps> = ({ open, onClose, 
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[420px] max-h-[92vh] overflow-y-auto rounded-3xl bg-[#110D1B] border border-[#DDB5FC]/35 p-4 sm:p-5 space-y-3.5 shadow-[0_32px_90px_rgba(0,0,0,0.85)] text-white my-auto"
+        className="w-full max-w-[420px] max-h-[92vh] overflow-y-auto rounded-2xl bg-[#141417] border border-white/15 p-4 sm:p-5 space-y-3.5 shadow-2xl text-[#F4F1EA] my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#EDC5FC]">
-            <Sparkles className="w-4 h-4" />
-            <span>{t('Share Your Cosmic Card', 'आफ्नो कस्मिक कार्ड सेयर गर्नुहोस्')}</span>
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#DFC191]">
+            <Share2 className="w-4 h-4" />
+            <span>{t('Share Card', 'कार्ड सेयर गर्नुहोस्')}</span>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={t('Close share modal', 'बन्द गर्नुहोस्')}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition"
+            className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center transition"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Live Story-Ratio Preview Card */}
-        <div className="rounded-2xl p-5 bg-gradient-to-b from-[#23144A] via-[#130E22] to-[#0C0B0C] border border-[#DDB5FC]/40 text-center space-y-4 relative overflow-hidden">
-          <div className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-52 h-52 rounded-full bg-[#7B5CE0]/35 blur-2xl" />
-          <div className="relative z-10 space-y-1">
-            <div className="text-[11px] font-semibold tracking-[0.18em] text-[#EDC5FC] uppercase">
+        {/* Live Editorial Almanac Preview Card */}
+        <div className="rounded-xl p-5 bg-[#101013] border border-[#DFC191]/30 text-center space-y-4">
+          <div className="space-y-1">
+            <div className="text-[10.5px] font-semibold tracking-[0.2em] text-[#DFC191] uppercase">
               OCEANOLOGY
             </div>
-            <div className="font-scDisplay text-2xl font-bold text-white">{payload.title}</div>
-            <div className="text-xs text-white/70">{payload.subtitle}</div>
+            <div className="font-scSerif text-2xl font-normal text-[#F4F1EA]">{payload.title}</div>
+            <div className="text-xs text-[#A39E95]">{payload.subtitle}</div>
           </div>
 
-          <div className="relative z-10 mx-auto w-28 h-28 rounded-full border-2 border-[#C4B5FD] bg-[#0D0A18]/90 shadow-[0_0_32px_rgba(151,128,255,0.45)] flex flex-col items-center justify-center">
-            <div className="font-scDisplay text-3xl font-bold text-white tabular-nums leading-none">
+          <div className="mx-auto w-28 h-28 rounded-full border border-[#DFC191]/70 bg-[#151519] flex flex-col items-center justify-center">
+            <div className="font-scSerif text-3xl font-semibold text-[#F4F1EA] tabular-nums leading-none">
               {fmtScore}%
             </div>
-            <div className="text-[10.5px] font-semibold text-[#EDC5FC] mt-1">
+            <div className="text-[10.5px] font-medium text-[#DFC191] mt-1">
               {payload.scoreLabel}
             </div>
           </div>
 
-          <p className="relative z-10 text-sm font-medium text-white leading-relaxed px-2">
+          <p className="text-sm font-normal text-[#F4F1EA] leading-relaxed px-2">
             “{payload.headline}”
           </p>
 
-          <div className="relative z-10 flex flex-wrap justify-center gap-1.5">
+          <div className="flex flex-wrap justify-center gap-1.5">
             {payload.pills.slice(0, 3).map((pill) => (
               <span
                 key={pill}
-                className="px-2.5 py-1 rounded-full bg-white/[0.08] border border-white/15 text-[11px] font-semibold text-white/90"
+                className="px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/10 text-[11px] font-medium text-[#E5E0D6]"
               >
                 {pill}
               </span>
             ))}
           </div>
 
-          <div className="relative z-10 rounded-xl bg-[#9780FF]/15 border border-[#9780FF]/35 px-3 py-2.5">
-            <div className="text-[10.5px] font-semibold text-[#EDC5FC]">
+          <div className="rounded-lg bg-[#DFC191]/[0.08] border border-[#DFC191]/25 px-3 py-2.5">
+            <div className="text-[10.5px] font-medium text-[#DFC191]">
               {payload.highlightLabel}
             </div>
-            <div className="text-xs sm:text-sm font-bold text-white mt-0.5">
+            <div className="text-xs sm:text-sm font-semibold text-[#F4F1EA] mt-0.5">
               {payload.highlightValue}
             </div>
           </div>
 
-          <div className="relative z-10 text-[10px] text-white/50">{payload.footerTag}</div>
+          <div className="text-[10px] text-[#8E8980]">{payload.footerTag}</div>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">

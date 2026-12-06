@@ -689,9 +689,9 @@ export function buildNepaliPdfSections(input: PdfReportBundleInput): NepaliPdfDo
     chandraHoraPercent: deepNe.wealthBlueprint.chandraHoraPercent,
     horaTitle: deepNe.wealthBlueprint.horaEarningStyleTitle,
     doshaBars: [
-      { label: 'वात (वायु)', pct: deepNe.wellnessBlueprint.vataPercent, hex: '#4F46E5' },
-      { label: 'पित्त (अग्नि)', pct: deepNe.wellnessBlueprint.pittaPercent, hex: '#D97706' },
-      { label: 'कफ (जल/पृथ्वी)', pct: deepNe.wellnessBlueprint.kaphaPercent, hex: '#059669' },
+      { label: 'वात (वायु)', pct: deepNe.wellnessBlueprint.vataPercent, hex: '#8B2635' },
+      { label: 'पित्त (अग्नि)', pct: deepNe.wellnessBlueprint.pittaPercent, hex: '#B47A2A' },
+      { label: 'कफ (जल/पृथ्वी)', pct: deepNe.wellnessBlueprint.kaphaPercent, hex: '#1E6B52' },
     ],
     savRows,
     loShuCells,
@@ -771,7 +771,7 @@ function drawNorthKundaliOnCanvas(
   fontStack: string
 ) {
   ctx.font = `700 22px ${fontStack}`;
-  ctx.fillStyle = '#1E1B4B';
+  ctx.fillStyle = '#8B2635';
   ctx.textAlign = 'center';
   ctx.fillText(title, x + size / 2, y + 22);
 
@@ -892,25 +892,26 @@ export async function generateNepaliPdfBytes(input: PdfReportBundleInput): Promi
 
   startNewPage();
 
-  // ==================== PAGE 1 COVER HEADER & METADATA ====================
-  drawRoundedBox(ctx, marginX, 58, contentW, 134, 16, '#1E1B4B', '#4338CA', 2);
-  ctx.fillStyle = '#E0E7FF';
-  ctx.font = `600 19px ${fontStack}`;
-  ctx.fillText('ओसियोलोजी ज्योतिष तथा खगोल अनुसन्धान केन्द्र • प्रामाणिक नेपाली संस्करण', marginX + 28, 96);
+  // ==================== PAGE 1 TRADITIONAL PRINTED NEPALI PATRIKA COVER ====================
+  drawRoundedBox(ctx, marginX, 56, contentW, 138, 6, '#FBF8F1', '#8B2635', 2.4);
+  drawRoundedBox(ctx, marginX + 8, 64, contentW - 16, 122, 4, undefined, '#C49A6C', 1.2);
+  ctx.fillStyle = '#8B2635';
+  ctx.font = `600 18px ${fontStack}`;
+  ctx.fillText('ओसियोलोजी ज्योतिष तथा खगोल अध्ययन • नेपाली जन्म पत्रिका संस्करण', marginX + 28, 96);
 
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = `700 31px ${fontStack}`;
+  ctx.fillStyle = '#1C1917';
+  ctx.font = `700 30px ${fontStack}`;
   ctx.fillText(model.titleBanner, marginX + 28, 138);
 
-  ctx.fillStyle = '#C7D2FE';
-  ctx.font = `500 18px ${fontStack}`;
-  ctx.fillText(model.subtitleBanner, marginX + 28, 171);
+  ctx.fillStyle = '#57534E';
+  ctx.font = `500 17px ${fontStack}`;
+  ctx.fillText(model.subtitleBanner, marginX + 28, 170);
 
   y = 214;
 
-  // Birth Metadata 2-Column Grid
-  const metaCardH = 228;
-  drawRoundedBox(ctx, marginX, y, contentW, metaCardH, 14, '#F8FAFC', '#CBD5E1', 1.6);
+  // Birth Metadata 2-Column Editorial Table (Warm Ivory Hairlines)
+  const metaCardH = 224;
+  drawRoundedBox(ctx, marginX, y, contentW, metaCardH, 6, '#FAF8F4', '#D6CFC4', 1.4);
   const colW = (contentW - 56) / 2;
   model.metadataPairs.forEach((pair, idx) => {
     const col = idx % 2;
@@ -918,154 +919,176 @@ export async function generateNepaliPdfBytes(input: PdfReportBundleInput): Promi
     const px = marginX + 24 + col * (colW + 16);
     const py = y + 34 + row * 68;
     ctx.font = `600 16px ${fontStack}`;
-    ctx.fillStyle = '#64748B';
+    ctx.fillStyle = '#78716C';
     ctx.fillText(pair.label, px, py);
 
     ctx.font = `700 19px ${fontStack}`;
-    ctx.fillStyle = '#0F172A';
+    ctx.fillStyle = '#1C1917';
     const valLines = wrapCanvasLines(ctx, pair.value, colW - 8);
     ctx.fillText(valLines[0] || pair.value, px, py + 27);
   });
-  y += metaCardH + 24;
+  y += metaCardH + 26;
 
-  // 5-Domain Life Potential Scorecard
+  // 5-Area Life Summary (Editorial Hairline Rows — Zero SaaS Indigo)
   ctx.font = `700 23px ${fontStack}`;
-  ctx.fillStyle = '#1E1B4B';
-  ctx.fillText('पञ्च-क्षेत्र जीवन क्षमता सूचकाङ्क (शास्त्रीय बल मूल्याङ्कन)', marginX, y + 20);
-  y += 34;
+  ctx.fillStyle = '#8B2635';
+  ctx.fillText('जीवनका पाँच मुख्य क्षेत्रको मूल्याङ्कन', marginX, y + 20);
+  y += 36;
 
   for (const sc of model.scorecard) {
     ensureSpace(88);
-    drawRoundedBox(ctx, marginX, y, contentW, 78, 12, '#FFFFFF', '#E2E8F0', 1.5);
     ctx.font = `700 20px ${fontStack}`;
-    ctx.fillStyle = '#0F172A';
-    ctx.fillText(`${sc.title} — ${sc.summary}`, marginX + 20, y + 30);
+    ctx.fillStyle = '#1C1917';
+    ctx.fillText(`${sc.title} — ${sc.summary}`, marginX, y + 24);
 
     ctx.font = `700 20px ${fontStack}`;
-    ctx.fillStyle = sc.tone === 'optimal' ? '#059669' : sc.tone === 'favorable' ? '#4F46E5' : '#D97706';
+    ctx.fillStyle = sc.tone === 'optimal' ? '#1E6B52' : sc.tone === 'favorable' ? '#8B2635' : '#9A5B13';
     ctx.textAlign = 'right';
-    ctx.fillText(`${sc.scoreText} (${sc.badge})`, marginX + contentW - 20, y + 30);
+    ctx.fillText(`${sc.scoreText} (${sc.badge})`, marginX + contentW, y + 24);
     ctx.textAlign = 'left';
 
-    // Progress bar
-    const barX = marginX + 20;
-    const barY = y + 42;
-    const barW = 360;
-    drawRoundedBox(ctx, barX, barY, barW, 12, 6, '#E2E8F0');
+    // Restrained progress rule
+    const barX = marginX;
+    const barY = y + 36;
+    const barW = 340;
+    drawRoundedBox(ctx, barX, barY, barW, 10, 5, '#EAE4DA');
     drawRoundedBox(
       ctx,
       barX,
       barY,
       Math.max(24, Math.round((barW * sc.scoreNum) / 100)),
-      12,
-      6,
-      sc.tone === 'optimal' ? '#10B981' : sc.tone === 'favorable' ? '#6366F1' : '#F59E0B'
+      10,
+      5,
+      sc.tone === 'optimal' ? '#1E6B52' : sc.tone === 'favorable' ? '#8B2635' : '#B47A2A'
     );
 
     ctx.font = `500 16px ${fontStack}`;
-    ctx.fillStyle = '#475569';
-    ctx.fillText(sc.driver, barX + barW + 20, y + 53);
-    y += 88;
+    ctx.fillStyle = '#57534E';
+    ctx.fillText(sc.driver, barX + barW + 20, y + 46);
+
+    ctx.strokeStyle = '#E7E2D8';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(marginX, y + 66);
+    ctx.lineTo(marginX + contentW, y + 66);
+    ctx.stroke();
+    y += 80;
   }
 
-  // Helper to render Chapter Header + Styled Prose Cards
+  // Printed Book Chapter Opener & Open Editorial Prose (Zero Gray Boxes / Zero Purple Stripes)
   const renderChapterHeader = (badge: string, heading: string, subheading: string) => {
     ensureSpace(150);
-    y += 12;
-    ctx.font = `700 18px ${fontStack}`;
-    const headLines = wrapCanvasLines(ctx, heading, contentW - 44);
-    ctx.font = `500 17px ${fontStack}`;
-    const subLines = wrapCanvasLines(ctx, subheading, contentW - 44);
-    const boxH = 54 + headLines.length * 32 + subLines.length * 25 + 18;
-    ensureSpace(boxH + 16);
-
-    drawRoundedBox(ctx, marginX, y, contentW, boxH, 14, '#EEF2FF', '#A5B4FC', 1.8);
-    ctx.font = `700 17px ${fontStack}`;
-    ctx.fillStyle = '#4338CA';
-    ctx.fillText(badge, marginX + 22, y + 30);
-
-    let cy = y + 64;
+    y += 18;
     ctx.font = `700 25px ${fontStack}`;
-    ctx.fillStyle = '#1E1B4B';
+    const headLines = wrapCanvasLines(ctx, heading, contentW);
+    ctx.font = `500 17px ${fontStack}`;
+    const subLines = wrapCanvasLines(ctx, subheading, contentW);
+    const totalH = 42 + headLines.length * 34 + subLines.length * 26 + 20;
+    ensureSpace(totalH + 14);
+
+    // Traditional crimson + gold chapter rule
+    ctx.strokeStyle = '#8B2635';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(marginX, y);
+    ctx.lineTo(marginX + 120, y);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#D6CFC4';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(marginX + 128, y);
+    ctx.lineTo(marginX + contentW, y);
+    ctx.stroke();
+
+    ctx.font = `700 17px ${fontStack}`;
+    ctx.fillStyle = '#8B2635';
+    ctx.fillText(badge, marginX, y + 30);
+
+    let cy = y + 66;
+    ctx.font = `700 25px ${fontStack}`;
+    ctx.fillStyle = '#1C1917';
     for (const hl of headLines) {
-      ctx.fillText(hl, marginX + 22, cy);
-      cy += 32;
+      ctx.fillText(hl, marginX, cy);
+      cy += 34;
     }
     cy += 2;
     ctx.font = `500 17px ${fontStack}`;
-    ctx.fillStyle = '#475569';
+    ctx.fillStyle = '#57534E';
     for (const sl of subLines) {
-      ctx.fillText(sl, marginX + 22, cy);
-      cy += 25;
+      ctx.fillText(sl, marginX, cy);
+      cy += 26;
     }
-    y += boxH + 18;
+    y = cy + 14;
   };
 
   const renderProseBlock = (title: string, body: string, citation?: string) => {
     ctx.font = `700 20px ${fontStack}`;
-    const titleLines = wrapCanvasLines(ctx, title, contentW - 44);
+    const titleLines = wrapCanvasLines(ctx, title, contentW);
     ctx.font = `400 19px ${fontStack}`;
-    const bodyLines = wrapCanvasLines(ctx, body, contentW - 44);
+    const bodyLines = wrapCanvasLines(ctx, body, contentW);
     ctx.font = `500 15px ${fontStack}`;
-    const citeLines = citation ? wrapCanvasLines(ctx, `स्रोत: ${citation}`, contentW - 44) : [];
+    const citeLines = citation ? wrapCanvasLines(ctx, `स्रोत: ${citation}`, contentW) : [];
 
     const totalH =
-      26 +
-      titleLines.length * 28 +
+      18 +
+      titleLines.length * 29 +
       8 +
-      bodyLines.length * 29 +
-      (citeLines.length > 0 ? 12 + citeLines.length * 22 : 0) +
-      18;
+      bodyLines.length * 30 +
+      (citeLines.length > 0 ? 10 + citeLines.length * 22 : 0) +
+      22;
 
     if (totalH <= bottomLimitY - topY) {
-      ensureSpace(totalH + 12);
-      drawRoundedBox(ctx, marginX, y, contentW, totalH, 12, '#FFFFFF', '#CBD5E1', 1.4);
-      // Left accent bar
-      drawRoundedBox(ctx, marginX, y, 7, totalH, 4, '#4F46E5');
-
-      let cy = y + 32;
+      ensureSpace(totalH + 8);
+      let cy = y + 24;
       ctx.font = `700 20px ${fontStack}`;
-      ctx.fillStyle = '#0F172A';
+      ctx.fillStyle = '#1C1917';
       for (const tl of titleLines) {
-        ctx.fillText(tl, marginX + 22, cy);
-        cy += 28;
-      }
-      cy += 6;
-      ctx.font = `400 19px ${fontStack}`;
-      ctx.fillStyle = '#334155';
-      for (const bl of bodyLines) {
-        ctx.fillText(bl, marginX + 22, cy);
+        ctx.fillText(tl, marginX, cy);
         cy += 29;
       }
+      cy += 5;
+      ctx.font = `400 19px ${fontStack}`;
+      ctx.fillStyle = '#292524';
+      for (const bl of bodyLines) {
+        ctx.fillText(bl, marginX, cy);
+        cy += 30;
+      }
       if (citeLines.length > 0) {
-        cy += 8;
+        cy += 6;
         ctx.font = `500 15px ${fontStack}`;
-        ctx.fillStyle = '#6366F1';
+        ctx.fillStyle = '#8B2635';
         for (const cl of citeLines) {
-          ctx.fillText(cl, marginX + 22, cy);
+          ctx.fillText(cl, marginX, cy);
           cy += 22;
         }
       }
-      y += totalH + 14;
+      const sepY = cy + 6;
+      ctx.strokeStyle = '#EAE4DA';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(marginX, sepY);
+      ctx.lineTo(marginX + contentW, sepY);
+      ctx.stroke();
+      y = sepY + 14;
     } else {
-      // Very long block (e.g., 9 Antardashas or 14 Bibliography items) — stream cleanly line-by-line across pages
       ensureSpace(90);
       ctx.font = `700 20px ${fontStack}`;
-      ctx.fillStyle = '#1E1B4B';
+      ctx.fillStyle = '#1C1917';
       for (const tl of titleLines) {
         ensureSpace(34);
-        ctx.fillText(tl, marginX + 12, y + 24);
+        ctx.fillText(tl, marginX, y + 24);
         y += 30;
       }
       y += 6;
       ctx.font = `400 19px ${fontStack}`;
-      ctx.fillStyle = '#334155';
+      ctx.fillStyle = '#292524';
       for (const bl of bodyLines) {
         ensureSpace(32);
-        ctx.fillText(bl, marginX + 12, y + 22);
-        y += 29;
+        ctx.fillText(bl, marginX, y + 22);
+        y += 30;
       }
-      y += 16;
+      y += 18;
     }
   };
 
@@ -1154,21 +1177,21 @@ export async function generateNepaliPdfBytes(input: PdfReportBundleInput): Promi
     // Chapter 8 visual 12-House Sarvashtakavarga Bar Chart!
     if (chNum === 8) {
       ensureSpace(560);
-      drawRoundedBox(ctx, marginX, y, contentW, 544, 14, '#F8FAFC', '#CBD5E1', 1.5);
+      drawRoundedBox(ctx, marginX, y, contentW, 544, 8, '#FAF7F0', '#E5D7C3', 1.2);
       ctx.font = `700 20px ${fontStack}`;
-      ctx.fillStyle = '#1E1B4B';
+      ctx.fillStyle = '#8B2635';
       ctx.fillText('१२ भाव सर्वाष्टकवर्ग बिन्दु तालिका (जम्मा ३३७ बिन्दु)', marginX + 22, y + 34);
 
       model.savRows.forEach((sr, idx) => {
         const ry = y + 66 + idx * 39;
         ctx.font = `600 17px ${fontStack}`;
-        ctx.fillStyle = '#0F172A';
+        ctx.fillStyle = '#1C1917';
         ctx.fillText(`${sr.houseLabel} (${sr.signLabel})`, marginX + 22, ry);
 
         const barX = marginX + 430;
         const barW = 430;
-        drawRoundedBox(ctx, barX, ry - 15, barW, 16, 8, '#E2E8F0');
-        const fillHex = sr.bindus >= 30 ? '#059669' : sr.bindus < 25 ? '#E11D48' : '#4F46E5';
+        drawRoundedBox(ctx, barX, ry - 15, barW, 14, 7, '#EAE2D3');
+        const fillHex = sr.bindus >= 30 ? '#1E6B52' : sr.bindus < 25 ? '#9B2226' : '#B47A2A';
         drawRoundedBox(
           ctx,
           barX,
@@ -1194,9 +1217,9 @@ export async function generateNepaliPdfBytes(input: PdfReportBundleInput): Promi
     if (chNum === 10) {
       // 3x3 Lo Shu Grid
       ensureSpace(305);
-      drawRoundedBox(ctx, marginX, y, contentW, 288, 14, '#F8FAFC', '#CBD5E1', 1.5);
+      drawRoundedBox(ctx, marginX, y, contentW, 288, 8, '#FAF7F0', '#E5D7C3', 1.2);
       ctx.font = `700 20px ${fontStack}`;
-      ctx.fillStyle = '#1E1B4B';
+      ctx.fillStyle = '#8B2635';
       ctx.fillText('वैदिक अंक-यन्त्र • ३×३ लो-शु जादुई वर्ग (४–९–२ / ३–५–७ / ८–१–६)', marginX + 22, y + 34);
 
       const cellW = 160;
@@ -1212,22 +1235,22 @@ export async function generateNepaliPdfBytes(input: PdfReportBundleInput): Promi
           cy,
           cellW,
           cellH,
-          10,
-          cell.active ? '#EEF2FF' : '#FFFFFF',
-          cell.active ? '#6366F1' : '#CBD5E1',
-          1.5
+          6,
+          cell.active ? '#FFFDF8' : '#F4EFE6',
+          cell.active ? '#8B2635' : '#D6C9B5',
+          1.2
         );
         ctx.font = `600 14px ${fontStack}`;
-        ctx.fillStyle = '#64748B';
+        ctx.fillStyle = '#78716C';
         ctx.fillText(`${cell.digitNe} • ${cell.dir}`, cx + 12, cy + 22);
         ctx.font = `700 24px ${fontStack}`;
-        ctx.fillStyle = cell.active ? '#312E81' : '#94A3B8';
+        ctx.fillStyle = cell.active ? '#8B2635' : '#A8A29E';
         ctx.fillText(cell.text, cx + 12, cy + 54);
       });
 
       // Legend on right side of Lo Shu box
       ctx.font = `500 17px ${fontStack}`;
-      ctx.fillStyle = '#334155';
+      ctx.fillStyle = '#44403C';
       const noteLines = wrapCanvasLines(
         ctx,
         'जन्म मिति, मूलांक र भाग्यांकका अंकहरू ३×३ लो-शु वर्गमा राख्दा तपाईंको मानसिक (४-९-२), भावनात्मक (३-५-७), व्यावहारिक (८-१-६) र स्वर्ण/रजत राजयोग स्तम्भहरूको सक्रियता देखिन्छ।',
@@ -1240,10 +1263,10 @@ export async function generateNepaliPdfBytes(input: PdfReportBundleInput): Promi
 
       // 8-Decision Upcoming Best Dates Table
       ensureSpace(410);
-      drawRoundedBox(ctx, marginX, y, contentW, 394, 14, '#FFFFFF', '#CBD5E1', 1.5);
-      drawRoundedBox(ctx, marginX, y, contentW, 48, 12, '#EEF2FF', '#A5B4FC', 1.2);
+      drawRoundedBox(ctx, marginX, y, contentW, 394, 8, '#FFFFFF', '#E5D7C3', 1.2);
+      drawRoundedBox(ctx, marginX, y, contentW, 48, 8, '#FAF5EB', '#DFC9AA', 1);
       ctx.font = `700 18px ${fontStack}`;
-      ctx.fillStyle = '#1E1B4B';
+      ctx.fillStyle = '#8B2635';
       ctx.fillText('प्रमुख जीवन कार्य', marginX + 20, y + 31);
       ctx.fillText('आजको अंक', marginX + 430, y + 31);
       ctx.fillText('आगामी १२ दिनको सर्वोत्तम शुभ मिति', marginX + 610, y + 31);
@@ -1251,7 +1274,7 @@ export async function generateNepaliPdfBytes(input: PdfReportBundleInput): Promi
       model.actionRows.forEach((ar, ai) => {
         const ry = y + 82 + ai * 41;
         if (ai > 0) {
-          ctx.strokeStyle = '#E2E8F0';
+          ctx.strokeStyle = '#EFE9DD';
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(marginX + 16, ry - 26);
@@ -1259,15 +1282,15 @@ export async function generateNepaliPdfBytes(input: PdfReportBundleInput): Promi
           ctx.stroke();
         }
         ctx.font = `600 17px ${fontStack}`;
-        ctx.fillStyle = '#0F172A';
+        ctx.fillStyle = '#1C1917';
         ctx.fillText(ar.title, marginX + 20, ry);
 
         ctx.font = `700 17px ${fontStack}`;
-        ctx.fillStyle = '#4F46E5';
+        ctx.fillStyle = '#8B2635';
         ctx.fillText(`${ar.todayScore} (${ar.verdict})`, marginX + 430, ry);
 
         ctx.font = `500 16px ${fontStack}`;
-        ctx.fillStyle = '#334155';
+        ctx.fillStyle = '#44403C';
         ctx.fillText(ar.bestWindow, marginX + 610, ry);
       });
       y += 412;
@@ -1315,7 +1338,7 @@ export async function generateNepaliPdfBytes(input: PdfReportBundleInput): Promi
     );
 
     c.font = `700 17px ${fontStack}`;
-    c.fillStyle = '#1E1B4B';
+    c.fillStyle = '#8B2635';
     c.textAlign = 'right';
     c.fillText(
       `पृष्ठ ${toNepaliDigits(pageNum)} / ${toNepaliDigits(totalPages)}`,
