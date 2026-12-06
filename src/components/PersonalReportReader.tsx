@@ -609,10 +609,10 @@ export const PersonalReportReader: React.FC<Props> = ({
 
           {/* 4 Simple Life Pillar Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="obs-panel p-5 space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)] inline-flex items-center gap-1.5">
-                  <Briefcase className="w-3.5 h-3.5" />
+            <div className="obs-panel p-5 space-y-2 min-w-0 overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)] inline-flex items-center gap-1.5 shrink-0">
+                  <Briefcase className="w-3.5 h-3.5 shrink-0" />
                   {t('Career & Money', 'करियर र धन योग')}
                 </span>
                 <StatusBadge
@@ -631,10 +631,10 @@ export const PersonalReportReader: React.FC<Props> = ({
               </p>
             </div>
 
-            <div className="obs-panel p-5 space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#EC4899] inline-flex items-center gap-1.5">
-                  <Heart className="w-3.5 h-3.5" />
+            <div className="obs-panel p-5 space-y-2 min-w-0 overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#EC4899] inline-flex items-center gap-1.5 shrink-0">
+                  <Heart className="w-3.5 h-3.5 shrink-0" />
                   {t('Love & Wellness', 'प्रेम, विवाह र स्वास्थ्य')}
                 </span>
                 <StatusBadge
@@ -650,15 +650,21 @@ export const PersonalReportReader: React.FC<Props> = ({
               </p>
             </div>
 
-            <div className="obs-panel p-5 space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)] inline-flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5" />
+            <div className="obs-panel p-5 space-y-2 min-w-0 overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)] inline-flex items-center gap-1.5 shrink-0">
+                  <Clock className="w-3.5 h-3.5 shrink-0" />
                   {t('Right Now & Next Chapter', 'अहिलेको समय र आगामी मोड')}
                 </span>
                 <StatusBadge
                   tone={deepReport.liveSkyAndSubPeriods.saturnTone}
-                  label={plainSummary.currentChapterTitle}
+                  label={t(
+                    `${vedicReport.activeMahadasha.lord}–${vedicReport.activeAntardasha.lord} Chapter`,
+                    `${trPlanet(vedicReport.activeMahadasha.lord, 'ne')}–${trPlanet(
+                      vedicReport.activeAntardasha.lord,
+                      'ne'
+                    )} दशा`
+                  )}
                 />
               </div>
               <h3 className="text-base font-bold text-[var(--text)]">
@@ -669,10 +675,10 @@ export const PersonalReportReader: React.FC<Props> = ({
               </p>
             </div>
 
-            <div className="obs-panel p-5 space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--sage)] inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5" />
+            <div className="obs-panel p-5 space-y-2 min-w-0 overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--sage)] inline-flex items-center gap-1.5 shrink-0">
+                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                   {t('Simple Daily Habit', 'आजको सरल उपाय र शुभ समय')}
                 </span>
                 <StatusBadge

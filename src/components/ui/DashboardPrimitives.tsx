@@ -38,14 +38,15 @@ export const StatusBadge: React.FC<{
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 font-semibold max-w-full ${
+      title={label}
+      className={`inline-flex items-center gap-1.5 font-semibold max-w-full min-w-0 overflow-hidden ${
         size === 'md'
           ? 'px-3 py-1 text-sm whitespace-normal sm:whitespace-nowrap text-left'
           : 'px-2.5 py-0.5 text-xs sm:text-[13px] whitespace-nowrap'
       } ${styles[tone]}`}
     >
       {icons[tone]}
-      <span className="min-w-0 break-words">{label}</span>
+      <span className="min-w-0 truncate">{label}</span>
     </span>
   );
 };
