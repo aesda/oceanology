@@ -48,6 +48,7 @@ import { ScoreTrendChart, StatusBadge } from './ui/DashboardPrimitives';
 
 export type WebsiteDestination =
   | 'HOME'
+  | 'TODAY'
   | 'FULL_REPORT'
   | 'HORAI'
   | 'NAKSHATRAS'
@@ -546,8 +547,8 @@ export const LandingPage: React.FC<Props> = ({
                 <span className="w-1.5 h-1.5 rounded-full bg-[#EDC5FC] animate-pulse" />
                 <span>
                   {t(
-                    '18 Classical Canons • 24h Graha Horai • 22-Page Printable Dossier',
-                    '१८ शास्त्रीय ग्रन्थ • प्रत्यक्ष २४-घण्टा होरा • २२-पृष्ठ PDF जीवन दर्पण'
+                    'Daily Vibe • Love Match • Best Cities & Free PDF Report',
+                    'आजको फल • प्रेम मिलान • उत्तम सहर र निःशुल्क नेपाली PDF'
                   )}
                 </span>
               </div>
@@ -558,8 +559,8 @@ export const LandingPage: React.FC<Props> = ({
 
               <p className="text-base sm:text-xl font-medium text-white/85 tracking-[-0.015em] max-w-2xl mx-auto">
                 {t(
-                  'The Cosmic Timing, Horai & Personal Life Dossier',
-                  'प्रत्यक्ष ग्रह होरा, शुभ साइत र सरल १०-अध्याय जीवन कुण्डली दर्पण'
+                  'Simple daily guidance, love compatibility, lucky hours & your personal life story.',
+                  'आजको सरल फल, प्रेम मिलान, शुभ समय र तपाईंको सम्पूर्ण जीवन मार्गदर्शन।'
                 )}
               </p>
             </div>
@@ -766,23 +767,23 @@ export const LandingPage: React.FC<Props> = ({
                 <div className="space-y-0.5">
                   <div className="text-sm sm:text-base font-semibold text-white tracking-[-0.01em]">
                     {t(
-                      '10-Chapter Book-Backed Dossier',
-                      '१०-अध्याय शास्त्रीय जीवन रिपोर्ट'
+                      'Start with Today’s Simple Vibe',
+                      'आजको सरल फलबाट सुरु गर्नुहोस्'
                     )}
                   </div>
                   <div className="text-xs sm:text-[13px] text-white/65">
                     {t(
-                      'Plain-English reading + 19-page printable PDF',
-                      'सरल नेपाली व्याख्या + १९-पृष्ठ प्रिन्टयोग्य PDF'
+                      '60-sec Do/Don’t guide, share card & full printable PDF',
+                      'आज के गर्ने/नगर्ने, सेयर कार्ड र पूर्ण प्रिन्टयोग्य नेपाली PDF'
                     )}
                   </div>
                 </div>
                 <button
                   type="button"
-                  onClick={() => onNavigate('FULL_REPORT')}
+                  onClick={() => onNavigate('TODAY')}
                   className="sc-btn-white text-sm whitespace-nowrap shrink-0"
                 >
-                  <span>{t('Generate Dossier', 'रिपोर्ट खोल्नुहोस्')}</span>
+                  <span>{t('See My Day', 'आजको फल हेर्नुहोस्')}</span>
                 </button>
               </div>
             </div>
@@ -829,8 +830,8 @@ export const LandingPage: React.FC<Props> = ({
               </span>
               <span className="text-white/65">
                 {t(
-                  'Oceanology unites high-precision Moshier astronomical ephemeris with eight foundational Sanskrit & modern canons—translating complex D1/D9/D10 charts, Indu Lagna wealth indicators, and 24-hour Graha Horai windows into crystal-clear everyday guidance.',
-                  'ओसियोलोजीले सूक्ष्म खगोलीय इफेमेरिस र बृहत् पाराशर होरा शास्त्र लगायत ८ प्रामाणिक ग्रन्थहरूलाई जोडेर लग्न/नवांश/दशमांश कुण्डली, इन्दु लग्न धन योग र २४-घण्टा ग्रह होरालाई जो-कसैले सजिलै बुझ्ने सरल भाषामा प्रस्तुत गर्दछ।'
+                  'Oceanology turns real astronomical math and timeless wisdom into crystal-clear everyday advice—so you get instant answers on love, career, lucky hours, and your best cities without needing to study astrology.',
+                  'ओसियोलोजीले वास्तविक खगोलीय गणना र शास्त्रीय ज्ञानलाई जो-कसैले सजिलै बुझ्ने दैनिक सल्लाहमा बदल्छ—प्रेम, करियर, शुभ समय र उत्तम सहरको स्पष्ट उत्तर एकै ठाउँमा पाउनुहोस्।'
                 )}
               </span>
             </p>

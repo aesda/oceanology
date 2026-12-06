@@ -87,6 +87,7 @@ interface Props {
   onOpenHoraiStudio?: () => void;
   onOpenRelocationMap?: () => void;
   onInspectNakshatra: (nakIdx: number) => void;
+  initialReadingMode?: 'SUMMARY' | 'FULL';
 }
 
 const KEY_REPORT_ACTIONS = [
@@ -114,11 +115,12 @@ export const PersonalReportReader: React.FC<Props> = ({
   onOpenHoraiStudio,
   onOpenRelocationMap,
   onInspectNakshatra,
+  initialReadingMode = 'SUMMARY',
 }) => {
   const { lang, setLang, t } = useLanguage();
   const [pdfBusy, setPdfBusy] = useState<'NONE' | 'DOWNLOAD' | 'PREVIEW'>('NONE');
   const [pdfStatusMsg, setPdfStatusMsg] = useState<string | null>(null);
-  const [readingMode, setReadingMode] = useState<'FULL' | 'SUMMARY'>('FULL');
+  const [readingMode, setReadingMode] = useState<'FULL' | 'SUMMARY'>(initialReadingMode);
 
   const bsBirth = useMemo(
     () => gregorianToBikramSambat(profile.year, profile.month, profile.day),
@@ -444,19 +446,19 @@ export const PersonalReportReader: React.FC<Props> = ({
             <div className="space-y-1 max-w-2xl min-w-0">
               <div className="text-base font-bold text-[var(--text)]">
                 {t(
-                  'Download Your Complete Multi-Page Product Dossier (.PDF) or Choose Reading Depth',
-                  'पूर्ण बहु-पृष्ठ PDF पुस्तक डाउनलोड गर्नुहोस् वा अध्ययन मोड छान्नुहोस्'
+                  'Choose Easy 2-Min Read, Full Deep Dive, or Save Printable PDF',
+                  'सरल २-मिनेट सारांश, पूर्ण १०-अध्याय वा प्रिन्टयोग्य PDF छान्नुहोस्'
                 )}
               </div>
               <p className="text-sm text-[var(--text-secondary)]">
                 {t(
-                  'Includes all 10 chapters: Career & D10 Dikpala, Indu Lagna Wealth, Upapada Marriage & Spouse Portrait, Ayurvedic Constitution, Turning-Point Ages (16–48), Live Sade Sati / Guru Transits, Cheiro Numerology, and Vector Kundali Charts.',
-                  'करियर र दशमांश, इन्दु लग्न धन योग, विवाह र दाराकारक, आयुर्वेदिक प्रकृति, उमेर १६–४८ का मोडहरू, साढेसाती/गुरु गोचर र कुण्डली चार्टसहित पूर्ण नेपाली प्रतिवेदन।'
+                  'Start with the plain-English summary below—or switch to Full Deep Dive / download the full PDF anytime for all Kundali charts and classical books.',
+                  'तलको सरल सारांशबाट सुरु गर्नुहोस्—वा विस्तृत कुण्डली र १८ शास्त्रीय ग्रन्थका लागि पूर्ण रिपोर्ट वा PDF खोल्नुहोस्।'
                 )}
               </p>
             </div>
 
-            {/* Reading Depth Toggle */}
+            {/* Reading Depth Toggle — Easy 2-Min Read FIRST (Default) */}
             <div
               role="group"
               aria-label="Reading depth selector"
@@ -464,17 +466,7 @@ export const PersonalReportReader: React.FC<Props> = ({
             >
               <button
                 type="button"
-                onClick={() => setReadingMode('FULL')}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition ${
-                  isFull
-                    ? 'bg-[var(--accent-bg)] text-[var(--accent)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
-                }`}
-              >
-                {t('Full 10-Chapter Dossier', 'पूर्ण १०-अध्याय रिपोर्ट')}
-              </button>
-              <button
-                type="button"
+                data-testid="report-mode-summary"
                 onClick={() => setReadingMode('SUMMARY')}
                 className={`px-3 py-1.5 rounded-md text-xs font-semibold transition ${
                   !isFull
@@ -482,7 +474,19 @@ export const PersonalReportReader: React.FC<Props> = ({
                     : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
                 }`}
               >
-                {t('5-Min Layman Summary', '५-मिनेट सरल सारांश')}
+                {t('Easy 2-Min Read', 'सरल २-मिनेट सारांश')}
+              </button>
+              <button
+                type="button"
+                data-testid="report-mode-full"
+                onClick={() => setReadingMode('FULL')}
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition ${
+                  isFull
+                    ? 'bg-[var(--accent-bg)] text-[var(--accent)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
+                }`}
+              >
+                {t('Full 10-Chapter Deep Dive', 'पूर्ण १०-अध्याय गहन रिपोर्ट')}
               </button>
             </div>
           </div>
@@ -534,45 +538,164 @@ export const PersonalReportReader: React.FC<Props> = ({
           </div>
         )}
 
-        {/* Chapter Table of Contents Jump Bar */}
-        <nav
-          aria-label="Report chapters"
-          className="flex flex-wrap gap-2 pt-2 border-t border-[var(--border)] text-xs sm:text-sm no-print"
-        >
-          {[
-            { href: '#rep-takeaways', label: t('1. Executive Summary', '१. मुख्य सारांश'), show: true },
-            { href: '#rep-soul', label: t('2. Soul & Public Image', '२. आत्मा र सामाजिक छवि'), show: isFull },
-            { href: '#rep-career-wealth', label: t('3. Career & Wealth', '३. करियर र धन योग'), show: true },
-            { href: '#rep-love-health', label: t('4. Marriage & Health', '४. विवाह र स्वास्थ्य'), show: true },
-            { href: '#rep-charts', label: t('5. Kundali Charts', '५. कुण्डली चार्ट'), show: isFull },
-            { href: '#rep-planets', label: t('6. Deep 9 Planets', '६. नवग्रह गहन फल'), show: isFull },
-            { href: '#rep-birthstar', label: t('7. Birth Star', '७. जन्म नक्षत्र'), show: isFull },
-            { href: '#rep-houses', label: t('8. 12 Houses & Yogas', '८. १२ भाव र राजयोग'), show: isFull },
-            { href: '#rep-maturity-transits', label: t('9. Ages 16–48 & Live Transits', '९. उमेर मोड र गोचर'), show: true },
-            {
-              href: '#rep-relocation',
-              label: t(
-                `📍 ${deepReport.relocationBlueprint.countryNameLabel} & World Map`,
-                `📍 ${deepReport.relocationBlueprint.countryNameLabel} र विश्व स्थान फल`
-              ),
-              show: true,
-            },
-            { href: '#rep-numerology-timing', label: t('10. Numerology, Dates & Books', '१०. अंक, साइत र ग्रन्थ'), show: true },
-          ]
-            .filter((c) => c.show)
-            .map((ch) => (
-              <a
-                key={ch.href}
-                href={ch.href}
-                className="ui-chip text-xs sm:text-[13px]"
-              >
-                {ch.label}
-              </a>
-            ))}
-        </nav>
+        {/* Chapter Table of Contents Jump Bar (Only shown in Full Deep Dive Mode to avoid clutter) */}
+        {isFull && (
+          <nav
+            aria-label="Report chapters"
+            className="flex flex-wrap gap-2 pt-2 border-t border-[var(--border)] text-xs sm:text-sm no-print"
+          >
+            {[
+              { href: '#rep-takeaways', label: t('1. Executive Summary', '१. मुख्य सारांश'), show: true },
+              { href: '#rep-soul', label: t('2. Soul & Public Image', '२. आत्मा र सामाजिक छवि'), show: isFull },
+              { href: '#rep-career-wealth', label: t('3. Career & Wealth', '३. करियर र धन योग'), show: true },
+              { href: '#rep-love-health', label: t('4. Marriage & Health', '४. विवाह र स्वास्थ्य'), show: true },
+              { href: '#rep-charts', label: t('5. Kundali Charts', '५. कुण्डली चार्ट'), show: isFull },
+              { href: '#rep-planets', label: t('6. Deep 9 Planets', '६. नवग्रह गहन फल'), show: isFull },
+              { href: '#rep-birthstar', label: t('7. Birth Star', '७. जन्म नक्षत्र'), show: isFull },
+              { href: '#rep-houses', label: t('8. 12 Houses & Yogas', '८. १२ भाव र राजयोग'), show: isFull },
+              { href: '#rep-maturity-transits', label: t('9. Ages 16–48 & Live Transits', '९. उमेर मोड र गोचर'), show: true },
+              {
+                href: '#rep-relocation',
+                label: t(
+                  `📍 ${deepReport.relocationBlueprint.countryNameLabel} & World Map`,
+                  `📍 ${deepReport.relocationBlueprint.countryNameLabel} र विश्व स्थान फल`
+                ),
+                show: true,
+              },
+              { href: '#rep-numerology-timing', label: t('10. Numerology, Dates & Books', '१०. अंक, साइत र ग्रन्थ'), show: true },
+            ]
+              .filter((c) => c.show)
+              .map((ch) => (
+                <a
+                  key={ch.href}
+                  href={ch.href}
+                  className="ui-chip text-xs sm:text-[13px]"
+                >
+                  {ch.label}
+                </a>
+              ))}
+          </nav>
+        )}
       </section>
 
+      {/* ==================== EASY 2-MIN READ (DEFAULT CONSUMER SUMMARY) ==================== */}
+      {!isFull && (
+        <section id="rep-easy-summary" className="obs-card p-5 sm:p-8 space-y-6 scroll-mt-24">
+          <div className="space-y-1">
+            <div className="text-sm font-semibold text-[var(--accent)]">
+              {t('Easy 2-Min Read • Plain Language', 'सरल २-मिनेट सारांश • सजिलो भाषामा')}
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold text-[var(--text)]">
+              {plainSummary.greetingHeadline}
+            </h2>
+          </div>
+
+          {/* 5 Short Scannable Takeaways */}
+          <div className="space-y-2.5">
+            {plainSummary.quickBulletTakeaways.map((item) => (
+              <div
+                key={item.label}
+                className="obs-panel p-4 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4"
+              >
+                <span className="text-sm font-bold text-[var(--accent)] sm:w-48 shrink-0">
+                  {item.label}
+                </span>
+                <span className="text-sm sm:text-base text-[var(--text)] leading-relaxed">
+                  {item.text}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* 4 Simple Life Pillar Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="obs-panel p-5 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)] inline-flex items-center gap-1.5">
+                  <Briefcase className="w-3.5 h-3.5" />
+                  {t('Career & Money', 'करियर र धन योग')}
+                </span>
+                <StatusBadge
+                  tone="optimal"
+                  label={t(
+                    `Indu Lagna: ${deepReport.wealthBlueprint.induLagnaSign}`,
+                    `इन्दु लग्न: ${deepReport.wealthBlueprint.induLagnaSign}`
+                  )}
+                />
+              </div>
+              <h3 className="text-base font-bold text-[var(--text)]">
+                {deepReport.careerBlueprint.headline}
+              </h3>
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                {deepReport.wealthBlueprint.induNarrative}
+              </p>
+            </div>
+
+            <div className="obs-panel p-5 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#EC4899] inline-flex items-center gap-1.5">
+                  <Heart className="w-3.5 h-3.5" />
+                  {t('Love & Wellness', 'प्रेम, विवाह र स्वास्थ्य')}
+                </span>
+                <StatusBadge
+                  tone="favorable"
+                  label={deepReport.wellnessBlueprint.dominantDosha}
+                />
+              </div>
+              <h3 className="text-base font-bold text-[var(--text)]">
+                {deepReport.relationshipBlueprint.partnerArchetypeTitle}
+              </h3>
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                {deepReport.relationshipBlueprint.partnerPortraitNarrative}
+              </p>
+            </div>
+
+            <div className="obs-panel p-5 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)] inline-flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5" />
+                  {t('Right Now & Next Chapter', 'अहिलेको समय र आगामी मोड')}
+                </span>
+                <StatusBadge
+                  tone={deepReport.liveSkyAndSubPeriods.saturnTone}
+                  label={plainSummary.currentChapterTitle}
+                />
+              </div>
+              <h3 className="text-base font-bold text-[var(--text)]">
+                {deepReport.liveSkyAndSubPeriods.jupiterHeadline}
+              </h3>
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                {deepReport.liveSkyAndSubPeriods.saturnGuidance}
+              </p>
+            </div>
+
+            <div className="obs-panel p-5 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--sage)] inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  {t('Simple Daily Habit', 'आजको सरल उपाय र शुभ समय')}
+                </span>
+                <StatusBadge
+                  tone="optimal"
+                  label={t(
+                    `Life Path #${numerologyReport.lifePath.final}`,
+                    `जीवन अंक #${toNepaliDigits(numerologyReport.lifePath.final)}`
+                  )}
+                />
+              </div>
+              <h3 className="text-base font-bold text-[var(--text)]">
+                {t('Today’s Best Window:', 'आजको उत्तम समय:')} {synthesisReport.bestWindowToday}
+              </h3>
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                {deepReport.wellnessBlueprint.foodAndHydrationTip}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ==================== CHAPTER 1: EXECUTIVE SUMMARY & PLAIN-ENGLISH READING ==================== */}
+      {isFull && (
       <section id="rep-takeaways" className="obs-card p-5 sm:p-8 space-y-6 scroll-mt-24">
         <div className="space-y-1">
           <div className="text-sm font-semibold text-[var(--accent)]">
@@ -668,6 +791,7 @@ export const PersonalReportReader: React.FC<Props> = ({
           </div>
         </div>
       </section>
+      )}
 
       {/* ==================== CHAPTER 2: SOUL PURPOSE, ARUDHA PUBLIC IMAGE & KARMIC AXIS ==================== */}
       {isFull && (
@@ -769,6 +893,8 @@ export const PersonalReportReader: React.FC<Props> = ({
       )}
 
       {/* ==================== CHAPTER 3: CAREER CALLING & WEALTH ARCHITECTURE ==================== */}
+      {isFull && (
+      <>
       <section id="rep-career-wealth" className="obs-card p-5 sm:p-8 space-y-6 scroll-mt-24">
         <div className="space-y-1">
           <div className="text-sm font-semibold text-[var(--accent)]">
@@ -1080,6 +1206,8 @@ export const PersonalReportReader: React.FC<Props> = ({
           </div>
         </div>
       </section>
+      </>
+      )}
 
       {/* ==================== CHAPTER 5: VISUAL KUNDALI & NATAL WHEEL ==================== */}
       {isFull && (
@@ -1665,6 +1793,7 @@ export const PersonalReportReader: React.FC<Props> = ({
       )}
 
       {/* ==================== CHAPTER 9: AGE MILESTONES (16-48), LIVE GOCHARA TRANSITS & SUB-PERIODS ==================== */}
+      {isFull && (
       <section id="rep-maturity-transits" className="obs-card p-5 sm:p-8 space-y-6 scroll-mt-24">
         <div className="space-y-1">
           <div className="text-sm font-semibold text-[var(--accent)]">
@@ -2045,13 +2174,16 @@ export const PersonalReportReader: React.FC<Props> = ({
           </div>
         )}
       </section>
+      )}
 
+      {isFull && (
       <LotusVineDivider
         label={t(
           'Deep Numerology, Best Dates, Remedies & Classical Sources',
           'गहन अंक विज्ञान, शुभ मिति, व्यावहारिक उपाय र शास्त्रीय ग्रन्थसूची'
         )}
       />
+      )}
 
       {/* ==================== COUNTRY ASTROCARTOGRAPHY, BEST DOMESTIC CITIES & GLOBAL RELOCATION ==================== */}
       {(() => {
@@ -2476,7 +2608,53 @@ export const PersonalReportReader: React.FC<Props> = ({
         );
       })()}
 
+      {/* ==================== EASY MODE -> UNLOCK FULL 10-CHAPTER DEEP DIVE CTA ==================== */}
+      {!isFull && (
+        <section className="obs-card p-5 sm:p-7 flex flex-wrap items-center justify-between gap-4 no-print">
+          <div className="space-y-1 max-w-2xl">
+            <div className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+              {t('Want to go deeper?', 'अझ विस्तृत अध्ययन गर्न चाहनुहुन्छ?')}
+            </div>
+            <h3 className="text-lg sm:text-xl font-bold text-[var(--text)]">
+              {t(
+                'Unlock All 10 Deep Chapters, Kundali Charts, 28 Birth Stars & 18 Classical Books',
+                'सम्पूर्ण १० अध्याय, जन्म कुण्डली चार्ट, नक्षत्र अध्ययन र १८ शास्त्रीय ग्रन्थ हेर्नुहोस्'
+              )}
+            </h3>
+            <p className="text-sm text-[var(--text-secondary)]">
+              {t(
+                'Or download your complete printable PDF right now—it already includes every chapter and chart.',
+                'वा तुरुन्तै पूर्ण प्रिन्टयोग्य नेपाली PDF डाउनलोड गर्नुहोस्—जसमा सबै अध्याय र कुण्डली समावेश छन्।'
+              )}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                setReadingMode('FULL');
+                if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="btn-editorial-primary text-sm inline-flex items-center gap-1.5 px-5"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>{t('Open Full 10-Chapter Deep Dive', 'पूर्ण १०-अध्याय खोल्नुहोस्')}</span>
+            </button>
+            <button
+              type="button"
+              disabled={pdfBusy !== 'NONE'}
+              onClick={handleDownloadPdf}
+              className="btn-editorial-secondary text-sm inline-flex items-center gap-1.5"
+            >
+              <Download className="w-4 h-4 text-[var(--accent)]" />
+              <span>{t('Download Full PDF', 'पूर्ण PDF डाउनलोड')}</span>
+            </button>
+          </div>
+        </section>
+      )}
+
       {/* ==================== CHAPTER 10: DEEP NUMEROLOGY, DECISION TIMING, REMEDIES & BIBLIOGRAPHY ==================== */}
+      {isFull && (
       <section id="rep-numerology-timing" className="obs-card p-5 sm:p-8 space-y-6 scroll-mt-24">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
@@ -3025,6 +3203,7 @@ export const PersonalReportReader: React.FC<Props> = ({
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 };

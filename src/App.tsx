@@ -68,6 +68,7 @@ import {
   WebsiteDestination,
 } from './components/LandingPage';
 import { PersonalReportReader } from './components/PersonalReportReader';
+import { DailyVibeHub } from './components/DailyVibeHub';
 import { HoraiAndTimeStudio } from './components/HoraiAndTimeStudio';
 import { NakshatraEncyclopedia } from './components/NakshatraEncyclopedia';
 import { ActionConsequenceLab } from './components/ActionConsequenceLab';
@@ -131,6 +132,7 @@ function AppWorkspace() {
   // UI Shell, Floral Animations & Reading Comfort states
   const [showProfileModal, setShowProfileModal] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [moreToolsOpen, setMoreToolsOpen] = useState<boolean>(false);
   const [expandedDashaLord, setExpandedDashaLord] = useState<string | null>(null);
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
@@ -210,6 +212,7 @@ function AppWorkspace() {
       if (ev.key === 'Escape') {
         setShowProfileModal(false);
         setMobileMenuOpen(false);
+        setMoreToolsOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -231,6 +234,7 @@ function AppWorkspace() {
     if (subTarget?.bookId !== undefined) setTargetBookId(subTarget.bookId);
     setActiveDest(dest);
     setMobileMenuOpen(false);
+    setMoreToolsOpen(false);
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -419,7 +423,7 @@ function AppWorkspace() {
     );
   }
 
-  // ==================== MODE 2: UNIFIED LEFT-SIDEBAR WORKSPACE SHELL ====================
+  // ==================== MODE 2: SIMPLE 5-TAB CONSUMER WORKSPACE + PRO TOOLS MENU ====================
   const sidebarGroups: {
     groupLabel: string;
     items: {
@@ -432,15 +436,48 @@ function AppWorkspace() {
     }[];
   }[] = [
     {
-      groupLabel: t('Personal Reading & Time', 'व्यक्तिगत फलादेश र समय'),
+      groupLabel: t('Everyday Essentials', 'दैनिक आवश्यक खण्ड'),
       items: [
         {
+          key: 'today-vibe',
+          label: t('Today', 'आजको फल'),
+          icon: <Sparkles className="w-4 h-4" />,
+          isActive: activeDest === 'TODAY',
+          onClick: () => handleNavigate('TODAY'),
+        },
+        {
           key: 'easy-report',
-          label: t('Easy Report & PDF', 'सरल रिपोर्ट र PDF'),
+          label: t('My Report', 'मेरो रिपोर्ट'),
           icon: <FileText className="w-4 h-4" />,
           isActive: activeDest === 'FULL_REPORT',
           onClick: () => handleNavigate('FULL_REPORT'),
         },
+        {
+          key: 'compatibility',
+          label: t('Love Match', 'प्रेम मिलान'),
+          icon: <HeartHandshake className="w-4 h-4" />,
+          isActive: activeDest === 'OBSERVATORY' && studioTab === 'SYNASTRY',
+          onClick: () => handleNavigate('OBSERVATORY', { studioTab: 'SYNASTRY' }),
+        },
+        {
+          key: 'world-map',
+          label: t('Best Cities', 'उत्तम सहर'),
+          icon: <Globe className="w-4 h-4" />,
+          isActive: activeDest === 'OBSERVATORY' && studioTab === 'ASTROCARTOGRAPHY',
+          onClick: () => handleNavigate('OBSERVATORY', { studioTab: 'ASTROCARTOGRAPHY' }),
+        },
+        {
+          key: 'action-timing',
+          label: t('Best Dates', 'शुभ मिति'),
+          icon: <Scale className="w-4 h-4" />,
+          isActive: activeDest === 'WHAT_HAPPENS_IF',
+          onClick: () => handleNavigate('WHAT_HAPPENS_IF'),
+        },
+      ],
+    },
+    {
+      groupLabel: t('Deep Charts & Scholar Tools', 'विस्तृत कुण्डली र शास्त्रीय उपकरण'),
+      items: [
         {
           key: 'horai-clock',
           label: t('Live Horai & Time', 'प्रत्यक्ष होरा र समय'),
@@ -458,37 +495,11 @@ function AppWorkspace() {
           onClick: () => handleNavigate('HORAI'),
         },
         {
-          key: 'overview',
-          label: t('Dashboard Overview', 'ड्यासबोर्ड सारांश'),
-          icon: <Compass className="w-4 h-4" />,
-          isActive: activeDest === 'OBSERVATORY' && studioTab === 'SYNTHESIS',
-          onClick: () => handleNavigate('OBSERVATORY', { studioTab: 'SYNTHESIS' }),
-        },
-        {
-          key: 'action-timing',
-          label: t('Best Dates & Timing', 'शुभ मिति र साइत'),
-          icon: <Scale className="w-4 h-4" />,
-          isActive: activeDest === 'WHAT_HAPPENS_IF',
-          onClick: () => handleNavigate('WHAT_HAPPENS_IF'),
-        },
-        {
           key: 'panchang',
           label: t('Daily Panchang', 'दैनिक पञ्चाङ्ग र पात्रो'),
           icon: <Calendar className="w-4 h-4" />,
           isActive: activeDest === 'OBSERVATORY' && studioTab === 'PANCHANG',
           onClick: () => handleNavigate('OBSERVATORY', { studioTab: 'PANCHANG' }),
-        },
-      ],
-    },
-    {
-      groupLabel: t('Charts & Analytics', 'कुण्डली र विश्लेषण'),
-      items: [
-        {
-          key: 'natal-wheel',
-          label: t('Natal Sky & Planets', 'जन्म आकाश र ग्रह स्थिति'),
-          icon: <Sun className="w-4 h-4" />,
-          isActive: activeDest === 'OBSERVATORY' && studioTab === 'WESTERN',
-          onClick: () => handleNavigate('OBSERVATORY', { studioTab: 'WESTERN' }),
         },
         {
           key: 'vedic-sav',
@@ -498,18 +509,11 @@ function AppWorkspace() {
           onClick: () => handleNavigate('OBSERVATORY', { studioTab: 'VEDIC_KP' }),
         },
         {
-          key: 'world-map',
-          label: t('World Relocation', 'विश्व स्थान र नक्सा'),
-          icon: <Globe className="w-4 h-4" />,
-          isActive: activeDest === 'OBSERVATORY' && studioTab === 'ASTROCARTOGRAPHY',
-          onClick: () => handleNavigate('OBSERVATORY', { studioTab: 'ASTROCARTOGRAPHY' }),
-        },
-        {
-          key: 'compatibility',
-          label: t('Compatibility', 'विवाह गुण मिलान'),
-          icon: <HeartHandshake className="w-4 h-4" />,
-          isActive: activeDest === 'OBSERVATORY' && studioTab === 'SYNASTRY',
-          onClick: () => handleNavigate('OBSERVATORY', { studioTab: 'SYNASTRY' }),
+          key: 'natal-wheel',
+          label: t('Natal Sky & Planets', 'जन्म आकाश र ग्रह स्थिति'),
+          icon: <Sun className="w-4 h-4" />,
+          isActive: activeDest === 'OBSERVATORY' && studioTab === 'WESTERN',
+          onClick: () => handleNavigate('OBSERVATORY', { studioTab: 'WESTERN' }),
         },
         {
           key: 'numerology',
@@ -518,11 +522,13 @@ function AppWorkspace() {
           isActive: activeDest === 'OBSERVATORY' && studioTab === 'NUMEROLOGY',
           onClick: () => handleNavigate('OBSERVATORY', { studioTab: 'NUMEROLOGY' }),
         },
-      ],
-    },
-    {
-      groupLabel: t('Reference Guides', 'सन्दर्भ ग्रन्थ र विश्वकोश'),
-      items: [
+        {
+          key: 'overview',
+          label: t('Dashboard Overview', 'ड्यासबोर्ड सारांश'),
+          icon: <Compass className="w-4 h-4" />,
+          isActive: activeDest === 'OBSERVATORY' && studioTab === 'SYNTHESIS',
+          onClick: () => handleNavigate('OBSERVATORY', { studioTab: 'SYNTHESIS' }),
+        },
         {
           key: 'nakshatras',
           label: t('28 Birth Stars', '२८ जन्म नक्षत्र'),
@@ -541,9 +547,12 @@ function AppWorkspace() {
     },
   ];
 
+  const primaryEverydayTabs = sidebarGroups[0].items;
+  const proScholarTools = sidebarGroups[1].items;
+  const isProToolActive = proScholarTools.some((it) => it.isActive);
   const allWorkspaceModules = sidebarGroups.flatMap((g) => g.items);
   const currentViewLabel =
-    allWorkspaceModules.find((it) => it.isActive)?.label || t('Overview', 'सारांश');
+    allWorkspaceModules.find((it) => it.isActive)?.label || t('Today', 'आजको फल');
 
   const MobileDrawerNavContent = () => (
     <div className="flex flex-col h-full justify-between p-4">
@@ -749,28 +758,8 @@ function AppWorkspace() {
             </button>
           </div>
 
-          {/* Center: Live Horai Pill + Birth Profile & Sydney Observatory Pill */}
+          {/* Center: Clean Profile & Lucky Hour Pill */}
           <div className="hidden lg:flex items-center gap-1.5 min-w-0">
-            <button
-              type="button"
-              onClick={() => handleNavigate('HORAI')}
-              title={t('Open Live 24-Petal Horai Sacred Clock', 'प्रत्यक्ष २४-घण्टा होरा चक्र खोल्नुहोस्')}
-              className="inline-flex items-center gap-1.5 h-[34px] px-3 rounded-xl bg-[var(--accent-bg)] border border-[var(--border-strong)] text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] transition tabular-nums whitespace-nowrap shrink-0"
-            >
-              <SacredFlowerIcon
-                variety={panchangReport.activeHorai.sacredFlower.variety}
-                primaryHex={panchangReport.activeHorai.sacredFlower.primaryHex}
-                secondaryHex={panchangReport.activeHorai.sacredFlower.secondaryHex}
-                size={15}
-                animated={floralMotion}
-              />
-              <span>{activeHoraiDisp.horaiName}</span>
-              <span className="text-[var(--accent)] font-bold tabular-nums">
-                • {panchangReport.activeHorai.minutesRemaining}
-                {t('m', ' मि.')}
-              </span>
-            </button>
-
             <button
               type="button"
               onClick={() => setShowProfileModal(true)}
@@ -783,54 +772,30 @@ function AppWorkspace() {
                 {profile.firstName} • {cityDisplay}
               </span>
               {isSampleProfile && (
-                <span className="hidden 2xl:inline text-[11px] text-[var(--accent)] font-semibold">
+                <span className="hidden xl:inline text-[11px] text-[var(--accent)] font-semibold">
                   • {t('Edit', 'सच्याउनुहोस्')}
                 </span>
               )}
             </button>
 
-            <select
-              aria-label="Zodiac Ayanamsha mode"
-              value={ayanamsha}
-              onChange={(e) => setAyanamsha(e.target.value as AyanamshaMode)}
-              className="hidden 2xl:block h-[34px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--border-strong)] transition cursor-pointer"
+            <button
+              type="button"
+              onClick={() => handleNavigate('HORAI')}
+              title={t('Open Live 24-Hour Lucky Clock', 'प्रत्यक्ष २४-घण्टा होरा चक्र खोल्नुहोस्')}
+              className="inline-flex items-center gap-1.5 h-[34px] px-3 rounded-xl bg-[var(--accent-bg)] border border-[var(--border-strong)] text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] transition tabular-nums whitespace-nowrap shrink-0"
             >
-              <option value="LAHIRI">Lahiri Sidereal</option>
-              <option value="TROPICAL">Tropical (0°)</option>
-              <option value="KP_NEW">KP New</option>
-              <option value="KP_OLD">KP Old</option>
-              <option value="RAMAN">B.V. Raman</option>
-              <option value="KHULLAR">KP Khullar</option>
-            </select>
+              <Clock className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+              <span>{t('Lucky Hour', 'शुभ होरा')}: {activeHoraiDisp.lordLabel}</span>
+              <span className="text-[var(--accent)] font-bold tabular-nums">
+                • {panchangReport.activeHorai.minutesRemaining}
+                {t('m', ' मि.')}
+              </span>
+            </button>
           </div>
 
-          {/* Right: Bilingual Switch, Motion, Aa, Theme & White Pill PDF CTA */}
+          {/* Right: Bilingual Switch, Theme & White Pill PDF CTA */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <LanguageSwitchButton />
-
-            <button
-              type="button"
-              onClick={() => setFloralMotion(!floralMotion)}
-              aria-label="Toggle cosmic orbital motion"
-              title={t('Toggle cosmic animations', 'कस्मिक एनिमेसन अन/अफ')}
-              className={`hidden xl:inline-flex ui-toolbar-icon-btn w-[34px] h-[34px] rounded-xl ${
-                floralMotion ? 'ui-toolbar-btn-active' : ''
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setLargeText(!largeText)}
-              aria-label="Toggle larger text size"
-              title={t('Toggle larger reading text', 'ठूलो अक्षर आकार')}
-              className={`hidden md:inline-flex ui-toolbar-btn h-[34px] rounded-xl px-2.5 ${
-                largeText ? 'ui-toolbar-btn-active' : ''
-              }`}
-            >
-              <span>{largeText ? t('Aa+', 'ठूलो') : 'Aa'}</span>
-            </button>
 
             <button
               type="button"
@@ -858,31 +823,157 @@ function AppWorkspace() {
         </div>
       </header>
 
-      {/* ==================== CENTERED FLOATING COSMIC MODULE DOCK ==================== */}
-      <div className="hidden lg:block px-4 sm:px-6 pt-3.5 relative z-20 no-print">
-        <nav
-          data-workspace-nav="desktop"
-          aria-label="Workspace modules"
-          className="sc-module-dock max-w-[1180px] mx-auto rounded-2xl p-2 flex flex-wrap items-center justify-center gap-1.5"
-        >
-          {allWorkspaceModules.map((item) => (
+      {/* ==================== CLEAN 5-TAB EVERYDAY DOCK + PRO TOOLS MENU ==================== */}
+      <div className="hidden lg:block px-4 sm:px-6 pt-3.5 relative z-30 no-print">
+        <div className="relative max-w-[920px] mx-auto">
+          <nav
+            data-workspace-nav="desktop"
+            aria-label="Workspace modules"
+            className="sc-module-dock rounded-2xl p-1.5 flex items-center justify-center gap-1.5"
+          >
+            {primaryEverydayTabs.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={item.onClick}
+                aria-current={item.isActive ? 'page' : undefined}
+                className={`sc-module-pill ${item.isActive ? 'sc-module-pill-active' : ''}`}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </button>
+            ))}
+
             <button
-              key={item.key}
               type="button"
-              onClick={item.onClick}
-              aria-current={item.isActive ? 'page' : undefined}
-              className={`sc-module-pill ${item.isActive ? 'sc-module-pill-active' : ''}`}
+              data-testid="more-tools-toggle"
+              aria-expanded={moreToolsOpen}
+              onClick={() => setMoreToolsOpen((v) => !v)}
+              className={`sc-module-pill ${
+                isProToolActive || moreToolsOpen ? 'sc-module-pill-active' : ''
+              }`}
             >
-              {item.icon}
-              <span>{item.label}</span>
-              {item.badgeText && (
-                <span className="px-1.5 py-0.5 rounded-full bg-[var(--accent-bg)] border border-[var(--border-strong)] text-[10px] font-semibold text-[var(--accent)] leading-none">
-                  {item.badgeText}
-                </span>
-              )}
+              <Sliders className="w-3.5 h-3.5" />
+              <span>
+                {isProToolActive
+                  ? currentViewLabel
+                  : t('More Tools', 'अन्य उपकरण')}
+              </span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${moreToolsOpen ? 'rotate-180' : ''}`}
+              />
             </button>
-          ))}
-        </nav>
+          </nav>
+
+          {/* Progressive Disclosure Popover for All 8 Deep / Scholar Tools + Pro Settings */}
+          {moreToolsOpen && (
+            <>
+              <div
+                className="fixed inset-0 z-30"
+                aria-hidden="true"
+                onClick={() => setMoreToolsOpen(false)}
+              />
+              <div
+                data-workspace-nav="more-tools"
+                className="absolute right-0 mt-2 w-[540px] max-w-[92vw] z-40 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] shadow-[0_28px_72px_rgba(0,0,0,0.55)] p-4 space-y-4"
+              >
+                <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+                  <div>
+                    <div className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+                      {t('Deep Charts & Scholar Tools', 'विस्तृत कुण्डली र शास्त्रीय उपकरण')}
+                    </div>
+                    <div className="text-xs text-[var(--text-muted)]">
+                      {t(
+                        'Full Vedic Kundalis, 24h Horai Clock, Numerology, 28 Birth Stars & 18 Books',
+                        'पूर्ण वैदिक कुण्डली, २४-घण्टा होरा घडी, अंक ज्योतिष, २८ नक्षत्र र १८ शास्त्रीय ग्रन्थ'
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setMoreToolsOpen(false)}
+                    aria-label="Close more tools"
+                    className="w-7 h-7 rounded-lg hover:bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-muted)]"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 gap-1.5">
+                  {proScholarTools.map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={item.onClick}
+                      aria-current={item.isActive ? 'page' : undefined}
+                      className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold border transition text-left ${
+                        item.isActive
+                          ? 'bg-[var(--accent-bg)] text-[var(--accent)] border-[var(--border-strong)]'
+                          : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text)]'
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2 truncate">
+                        {item.icon}
+                        <span className="truncate">{item.label}</span>
+                      </span>
+                      {item.badgeText && (
+                        <span className="px-1.5 py-0.5 rounded-full bg-[var(--accent-bg)] text-[10px] text-[var(--accent)] shrink-0">
+                          {item.badgeText}
+                        </span>
+                      )}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Pro Calculation & Reading Comfort Settings */}
+                <div className="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[var(--text-muted)] font-medium">
+                      {t('Zodiac:', 'अयनांश:')}
+                    </span>
+                    <select
+                      aria-label="Zodiac Ayanamsha mode"
+                      value={ayanamsha}
+                      onChange={(e) => setAyanamsha(e.target.value as AyanamshaMode)}
+                      className="h-8 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-2 text-xs font-semibold text-[var(--text)] cursor-pointer"
+                    >
+                      <option value="LAHIRI">Lahiri Sidereal</option>
+                      <option value="TROPICAL">Tropical (0°)</option>
+                      <option value="KP_NEW">KP New</option>
+                      <option value="KP_OLD">KP Old</option>
+                      <option value="RAMAN">B.V. Raman</option>
+                      <option value="KHULLAR">KP Khullar</option>
+                    </select>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setLargeText(!largeText)}
+                      aria-label="Toggle larger text size"
+                      className={`ui-toolbar-btn h-8 rounded-lg px-2.5 ${
+                        largeText ? 'ui-toolbar-btn-active' : ''
+                      }`}
+                    >
+                      <span>{largeText ? t('Aa+ On', 'ठूलो अक्षर') : t('Aa Text', 'अक्षर आकार')}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setFloralMotion(!floralMotion)}
+                      aria-label="Toggle cosmic orbital motion"
+                      className={`ui-toolbar-btn h-8 rounded-lg px-2.5 ${
+                        floralMotion ? 'ui-toolbar-btn-active' : ''
+                      }`}
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>{t('Motion', 'गति')}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
       </div>
 
       {/* Compact Mobile / Tablet Active Module Switcher Pill */}
@@ -923,6 +1014,28 @@ function AppWorkspace() {
           key={`${activeDest}-${studioTab}`}
           className="sc-view-enter flex-1 px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-10 max-w-[1240px] w-full mx-auto"
         >
+          {/* ==================== ROUTE: SIMPLE DAILY VIBE HUB (TODAY) ==================== */}
+          {activeDest === 'TODAY' && (
+            <DailyVibeHub
+              profile={profile}
+              partnerProfile={partnerProfile}
+              natalChart={natalChart}
+              partnerChart={partnerChart}
+              vedicReport={vedicReport}
+              panchangReport={panchangReport}
+              numerologyReport={numerologyReport}
+              synthesisReport={synthesisReport}
+              onEditProfile={() => setShowProfileModal(true)}
+              onOpenReport={() => handleNavigate('FULL_REPORT')}
+              onOpenLoveMatch={() => handleNavigate('OBSERVATORY', { studioTab: 'SYNASTRY' })}
+              onOpenBestCities={() =>
+                handleNavigate('OBSERVATORY', { studioTab: 'ASTROCARTOGRAPHY' })
+              }
+              onOpenBestDates={() => handleNavigate('WHAT_HAPPENS_IF')}
+              onOpenHoraiClock={() => handleNavigate('HORAI')}
+            />
+          )}
+
           {/* ==================== ROUTE: EASY PERSONAL REPORT & PDF ==================== */}
           {activeDest === 'FULL_REPORT' && (
             <PersonalReportReader

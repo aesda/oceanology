@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { HeartHandshake, Sparkles, Compass, Search } from 'lucide-react';
+import { HeartHandshake, Sparkles, Compass, Search, Share2 } from 'lucide-react';
 import { NatalChartResult, searchEphemerisEvents } from '../engines/astronomyEngine';
 import { calculateAshtakootaMatch } from '../engines/vedicEngine';
 import { BirthProfile } from '../types/oceanology';
@@ -12,7 +12,8 @@ import {
   StatusBadge,
   WorkspacePageHeader,
 } from './ui/DashboardPrimitives';
-import { trNakshatra, trPlanet, trSign, useLanguage } from '../i18n/i18n';
+import { ShareableCosmicCardModal, ShareCardPayload } from './ShareableCosmicCard';
+import { toNepaliDigits, trNakshatra, trPlanet, trSign, useLanguage } from '../i18n/i18n';
 
 interface Props {
   primaryProfile: BirthProfile;
@@ -22,7 +23,7 @@ interface Props {
   onPartnerChange: (updated: BirthProfile) => void;
 }
 
-type SynastrySubView = 'SYNASTRY_MILAN' | 'EPHEMERIS_SEARCH';
+type SynastrySubView = 'SIMPLE_MATCH' | 'SYNASTRY_MILAN' | 'EPHEMERIS_SEARCH';
 
 export const ResearchAndSynastryLab: React.FC<Props> = ({
   primaryProfile,
@@ -32,44 +33,221 @@ export const ResearchAndSynastryLab: React.FC<Props> = ({
   onPartnerChange,
 }) => {
   const { lang, t } = useLanguage();
-  const [subView, setSubView] = useState<SynastrySubView>('SYNASTRY_MILAN');
+  const [subView, setSubView] = useState<SynastrySubView>('SIMPLE_MATCH');
   const [searchYear, setSearchYear] = useState(new Date().getFullYear());
   const [filterPlanet, setFilterPlanet] = useState('ALL');
+  const [shareOpen, setShareOpen] = useState(false);
 
   const matchReport = calculateAshtakootaMatch(primaryChart, partnerChart);
   const ephemerisHits = searchEphemerisEvents(searchYear, filterPlanet);
 
   const moonA = primaryChart.planets.find((p) => p.id === 'Moon') || primaryChart.planets[0];
   const moonB = partnerChart.planets.find((p) => p.id === 'Moon') || partnerChart.planets[0];
+  const fmtNum = (val: number | string) => (lang === 'ne' ? toNepaliDigits(val) : String(val));
+  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const partnerDateIso = `${String(partnerProfile.year).padStart(4, '0')}-${pad2(
+    partnerProfile.month
+  )}-${pad2(partnerProfile.day)}`;
+
+  const simpleVerdictLabel =
+    matchReport.totalPoints >= 25
+      ? t('Strong Natural Match', 'अत्यन्त उत्तम मिलान')
+      : matchReport.totalPoints >= 18
+      ? t('Good & Compatible Match', 'राम्रो र अनुकूल मिलान')
+      : t('Growth & Patience Match', 'धैर्य र समझदारी आवश्यक');
+
+  const matchSharePayload: ShareCardPayload = {
+    mode: 'LOVE_MATCH',
+    title: `${primaryProfile.firstName} × ${partnerProfile.firstName}`,
+    subtitle: t('Cosmic Love & Chemistry Match', 'प्रेम तथा दाम्पत्य मिलान स्कोर'),
+    scoreLabel: simpleVerdictLabel,
+    scoreValue: matchReport.percentage,
+    headline:
+      lang === 'ne'
+        ? matchReport.dashakootaPoruthams.coupleChemistry.venusMarsHarmonyNe.slice(0, 125)
+        : matchReport.dashakootaPoruthams.coupleChemistry.venusMarsHarmonyEn.slice(0, 125),
+    pills: [
+      `${fmtNum(matchReport.totalPoints)} / ${fmtNum(36)} ${t('Pts', 'गुण')}`,
+      `${trSign(moonA.signName, lang)} ↔ ${trSign(moonB.signName, lang)}`,
+      matchReport.manglikStatus.toLowerCase().includes('balanced')
+        ? t('Balanced Mars', 'सन्तुलित मङ्गल')
+        : t('Passionate Spark', 'तीव्र ऊर्जा'),
+    ],
+    highlightLabel: t('Best Communication Habit', 'स्वस्थ संवादको सूत्र'),
+    highlightValue:
+      lang === 'ne'
+        ? matchReport.dashakootaPoruthams.coupleChemistry.conflictRepairRuleNe.slice(0, 68)
+        : matchReport.dashakootaPoruthams.coupleChemistry.conflictRepairRuleEn.slice(0, 68),
+    footerTag: t(
+      'Check your love match free at oceanology.vercel.app',
+      'आफ्नो प्रेम मिलान निःशुल्क जाँच्नुहोस् • oceanology.vercel.app'
+    ),
+    fileNameBase: `Oceanology_Match_${primaryProfile.firstName}_${partnerProfile.firstName}`,
+  };
 
   return (
     <div className="space-y-6">
       {/* ==================== CLEAN HEADER & SUB-VIEW SWITCHER ==================== */}
       <WorkspacePageHeader
-        title={t('Compatibility & Ephemeris Aspect Finder', 'कुण्डली मिलान (३६ गुण) र गोचर दृष्टि खोज')}
+        title={t('Love & Friend Match', 'प्रेम, विवाह र जोडी मिलान')}
         subtitle={t(
-          '36-Guna Ashtakoota matchmaking, bi-wheel synastry aspects, and multi-century planetary aspect search.',
-          'अष्टकूट ३६ गुण मिलान, माङ्गलिक परीक्षण, द्वि-चक्र तुलना र वार्षिक ग्रह दृष्टि खोजी।'
+          'Enter anyone’s birthday to see instant chemistry, communication tips, and a shareable match card.',
+          'कुनै पनि व्यक्तिको जन्म मिति राखेर प्रेम, विवाह र संवाद मिलान स्कोर सरल भाषामा तुरुन्त हेर्नुहोस्।'
         )}
         actions={
           <SegmentedTabs
-            ariaLabel="Compatibility or ephemeris mode"
+            ariaLabel="Compatibility view mode"
             value={subView}
             onChange={setSubView}
             items={[
               {
+                id: 'SIMPLE_MATCH',
+                label: t('Simple Match', 'सरल मिलान'),
+              },
+              {
                 id: 'SYNASTRY_MILAN',
-                label: t('36-Guna & Bi-Wheel', '३६ गुण र कुण्डली मिलान'),
+                label: t('Deep 36-Guna & Chart', 'विस्तृत ३६ गुण र चार्ट'),
               },
               {
                 id: 'EPHEMERIS_SEARCH',
-                label: t('Ephemeris Aspect Finder', 'ग्रह दृष्टि खोजी'),
+                label: t('Sky Aspects', 'ग्रह दृष्टि'),
                 count: ephemerisHits.length,
               },
             ]}
           />
         }
       />
+
+      {/* ==================== SUB-VIEW 0: SIMPLE CONSUMER LOVE MATCH (DEFAULT) ==================== */}
+      {subView === 'SIMPLE_MATCH' && (
+        <div className="space-y-6">
+          {/* Quick Partner Editor (Clean Native Date Picker!) */}
+          <div className="obs-card p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-sm font-bold text-[var(--text)]">
+                {t('Who are you matching with?', 'तपाईं कसको साथ मिलान जाँच्दै हुनुहुन्छ?')}
+              </div>
+              <button
+                type="button"
+                data-testid="open-share-match-card"
+                onClick={() => setShareOpen(true)}
+                className="btn-editorial-primary text-xs px-3.5 py-1.5 inline-flex items-center gap-1.5"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                <span>{t('Share Match Card', 'मिलान कार्ड सेयर')}</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label className="text-[var(--text-secondary)] block mb-1 font-medium">
+                  {t('Their name', 'उहाँको नाम')}
+                </label>
+                <input
+                  type="text"
+                  value={partnerProfile.firstName}
+                  onChange={(e) =>
+                    onPartnerChange({ ...partnerProfile, firstName: e.target.value })
+                  }
+                  className="w-full obs-input"
+                />
+              </div>
+              <div>
+                <label className="text-[var(--text-secondary)] block mb-1 font-medium">
+                  {t('Their birthday', 'उहाँको जन्म मिति')}
+                </label>
+                <input
+                  type="date"
+                  value={partnerDateIso}
+                  onChange={(e) => {
+                    const [yr, mo, dy] = e.target.value.split('-').map((n) => parseInt(n, 10));
+                    if (yr && mo && dy) {
+                      onPartnerChange({ ...partnerProfile, year: yr, month: mo, day: dy });
+                    }
+                  }}
+                  className="w-full obs-input tabular-nums"
+                />
+              </div>
+            </div>
+
+            <GlobalLocationPicker
+              label={t('Their birth city (optional)', 'उहाँको जन्म सहर')}
+              value={partnerProfile.location}
+              onChange={(loc) => onPartnerChange({ ...partnerProfile, location: loc })}
+            />
+          </div>
+
+          {/* Big Clear Match Score Hero Card */}
+          <div className="sc-hero-card p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="space-y-2 text-center md:text-left max-w-2xl">
+              <StatusBadge
+                tone={
+                  matchReport.totalPoints >= 25
+                    ? 'optimal'
+                    : matchReport.totalPoints >= 18
+                    ? 'favorable'
+                    : 'mixed'
+                }
+                label={simpleVerdictLabel}
+              />
+              <h2 className="font-scDisplay text-2xl sm:text-3xl font-bold text-[var(--text)]">
+                {primaryProfile.firstName} &amp; {partnerProfile.firstName}
+              </h2>
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                {lang === 'ne'
+                  ? matchReport.dashakootaPoruthams.coupleChemistry.venusMarsHarmonyNe
+                  : matchReport.dashakootaPoruthams.coupleChemistry.venusMarsHarmonyEn}
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center shrink-0">
+              <div className="w-28 h-28 rounded-full border-2 border-[#EC4899] bg-[var(--surface)]/85 shadow-[0_0_32px_rgba(236,72,153,0.28)] flex flex-col items-center justify-center">
+                <span className="font-scDisplay text-3xl font-bold text-[var(--text)] tabular-nums">
+                  {fmtNum(matchReport.percentage)}%
+                </span>
+                <span className="text-[11px] font-semibold text-[#EC4899] tabular-nums">
+                  {fmtNum(matchReport.totalPoints)} / {fmtNum(36)} {t('pts', 'गुण')}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* 2 Simple Plain-Language Takeaway Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="obs-card p-5 space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[var(--sage)]">
+                {t('How to Keep Things Smooth', 'सम्बन्ध सुमधुर राख्ने सूत्र')}
+              </div>
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                {lang === 'ne'
+                  ? matchReport.dashakootaPoruthams.coupleChemistry.conflictRepairRuleNe
+                  : matchReport.dashakootaPoruthams.coupleChemistry.conflictRepairRuleEn}
+              </p>
+            </div>
+
+            <div className="obs-card p-5 space-y-2 flex flex-col justify-between">
+              <div className="space-y-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+                  {t('Want the Deep Traditional Breakdown?', 'विस्तृत ३६ गुण र कुण्डली हेर्ने?')}
+                </div>
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {t(
+                    'View the full 8-Koota Vedic table, Mars (Manglik) check, 10-Porutham safeguards, and side-by-side sky wheel.',
+                    'सम्पूूर्ण ८-कूट ३६ गुण तालिका, माङ्गलिक परीक्षण, दशकूट र द्वि-चक्र कुण्डली हेर्नुहोस्।'
+                  )}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSubView('SYNASTRY_MILAN')}
+                className="btn-editorial-secondary text-xs self-start mt-2"
+              >
+                {t('Open Full 36-Guna Breakdown →', 'विस्तृत ३६ गुण तालिका खोल्नुहोस् →')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ==================== SUB-VIEW 1: SYNASTRY & 36-GUNA MILAN ==================== */}
       {subView === 'SYNASTRY_MILAN' && (
@@ -483,6 +661,12 @@ export const ResearchAndSynastryLab: React.FC<Props> = ({
           )}
         </div>
       )}
+
+      <ShareableCosmicCardModal
+        open={shareOpen}
+        onClose={() => setShareOpen(false)}
+        payload={matchSharePayload}
+      />
     </div>
   );
 };
